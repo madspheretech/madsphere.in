@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Internal reports & scratch
+AUDIT_REPORT.md
+COPY_PASTE_REPORT.md
+DOCUMENTATION.md
+MANUAL.md
+domain_setup_instructions.txt
+/scratch/

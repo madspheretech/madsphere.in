@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import Image from "next/image";
 
 const socialIconMap: Record<string, React.ReactNode> = {
   Ig: <Instagram className="w-[18px] h-[18px]" />,
@@ -25,8 +26,6 @@ import SectionTag from "@/components/SectionTag";
 import { ParallaxScrollFeatureSection } from "@/components/ui/parallax-scroll-feature-section";
 import dynamic from "next/dynamic";
 const HeroCanvas = dynamic(() => import("@/components/HeroCanvas"), { ssr: false });
-
-
 
 const whyChooseUsData = [
   {
@@ -110,7 +109,6 @@ export default function Home() {
   const [activePill, setActivePill] = useState(1);
   const currentPillData = whyChooseUsData.find(p => p.num === activePill) || whyChooseUsData[0];
 
-
   useEffect(() => {
     let active = true;
     setTimeout(() => { if (active) setMounted(true); }, 0);
@@ -123,7 +121,6 @@ export default function Home() {
     };
   }, []);
 
-  // Auto-advance pills every 4 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setActivePill((prev) => (prev >= whyChooseUsData.length ? 1 : prev + 1));
@@ -131,17 +128,17 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-
   const whyUsRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const { scrollYProgress } = useScroll({ target: mounted ? heroRef : undefined, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
+  const textPointerEvents = useTransform(scrollYProgress, (value) => value >= 0.35 ? "none" : "auto");
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
 
   return (
     <>
       <div className="relative overflow-x-clip">
-      {/* Hero */}
       <section id="home" ref={heroRef} className="relative z-10 pt-28 px-4 sm:px-8 max-w-[1700px] mx-auto" style={{ perspective: "1200px" }}>
 
         <motion.div
@@ -154,13 +151,19 @@ export default function Home() {
           }}
           className="relative w-full rounded-[24px] overflow-hidden shadow-2xl"
         >
-          <div style={{ height: "85vh", minHeight: 550 }} className="relative">
+          <div className="relative h-[85vh] min-h-[550px]">
             <motion.div style={{ y: mounted ? bgY : undefined }} className="absolute inset-0 scale-110">
-              <img src={hero.img} alt="" className="w-full h-full object-cover" />
+              <Image
+                src={hero.img}
+                alt="Madsphere Cinematic Hero Background"
+                fill
+                priority
+                className="object-cover"
+                sizes="100vw"
+              />
             </motion.div>
             <HeroCanvas />
             <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50" />
-            {/* Bottom gradient — softly fades text before cards cover it */}
             <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/40 to-transparent z-[5] pointer-events-none" />
 
             <div className="absolute right-5 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
@@ -182,16 +185,31 @@ export default function Home() {
               ))}
             </div>
 
-            <motion.div style={{ y: mounted ? textY : undefined }} className="absolute left-8 right-8 bottom-[150px] md:bottom-[160px] md:right-auto z-20 max-w-2xl">
+            <motion.div style={{ y: mounted ? textY : undefined, opacity: mounted ? textOpacity : undefined, pointerEvents: mounted ? textPointerEvents : undefined }} className="absolute left-8 right-8 bottom-[150px] md:bottom-[160px] md:right-auto z-20 max-w-2xl pointer-events-auto">
               <h1 className="text-3xl md:text-5xl lg:text-6xl text-white font-semibold leading-[1.1] tracking-tight mb-3">
                 <TextReveal>{hero.title}</TextReveal>
               </h1>
-              <p className="text-sm md:text-base text-white/70 max-w-lg leading-relaxed font-sans hidden md:block">
+              <p className="text-sm md:text-base text-white/70 max-w-lg leading-relaxed font-sans hidden md:block mb-6">
                 {hero.subtitle}
               </p>
+              <motion.button
+                onClick={() => router.push('/contact')}
+                whileHover="hover"
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 350, damping: 15 }}
+                className="h-12 flex items-center bg-[#0047FF] hover:bg-blue-700 text-white rounded-full pl-6 pr-2 text-xs font-bold uppercase tracking-widest transition-colors shadow-lg shadow-blue-500/30 cursor-pointer shrink-0 w-fit pointer-events-auto relative z-30"
+              >
+                Get in Touch
+                <motion.span
+                  variants={{ hover: { x: 2 } }}
+                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  className="ml-3 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-white" />
+                </motion.span>
+              </motion.button>
             </motion.div>
 
-            {/* Desktop Hero Cards */}
             <motion.div
               variants={stagger(0.06)}
               initial="hidden"
@@ -217,7 +235,6 @@ export default function Home() {
                       alt={card.label} 
                       className="w-full h-full object-cover" 
                     />
-                    {/* Blur strips — full width, strong blur, slide away on hover */}
                     <motion.div 
                       variants={{
                         hover: { 
@@ -258,7 +275,6 @@ export default function Home() {
               ))}
             </motion.div>
 
-            {/* Mobile Hero Cards Auto-scrolling Marquee */}
             <div 
               className="absolute bottom-5 left-5 right-5 flex md:hidden overflow-hidden z-10"
               style={{
@@ -269,14 +285,12 @@ export default function Home() {
               <motion.div
                 animate={{ x: ["0%", "-50%"] }}
                 transition={{ repeat: Infinity, repeatType: "loop", duration: 15, ease: "linear" }}
-                className="flex gap-3 shrink-0"
-                style={{ width: "fit-content" }}
+                className="flex gap-3 shrink-0 w-fit"
               >
                 {[...heroCards, ...heroCards].map((card, idx) => (
                   <div
                     key={`${card.id}-${idx}`}
-                    className="shrink-0 flex items-center gap-3 bg-white/35 backdrop-blur-xl border border-white/25 rounded-xl px-3 py-2"
-                    style={{ width: 180 }}
+                    className="shrink-0 flex items-center gap-3 bg-white/35 backdrop-blur-xl border border-white/25 rounded-xl px-3 py-2 w-[180px]"
                   >
                     <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-zinc-800">
                       <img 
@@ -297,7 +311,6 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Marquee */}
       <div className="relative z-10 mt-16 overflow-hidden">
         <div className="flex items-center justify-center py-3">
           <span className="text-[9px] font-bold tracking-[0.25em] uppercase text-zinc-400">Industries We Explore</span>
@@ -305,7 +318,6 @@ export default function Home() {
         <Marquee items={clients} speed={50} />
       </div>
 
-      {/* Intersection Section */}
       <section className="relative z-10 py-32 px-6 md:px-16 bg-white dark:bg-[#070708]">
         <div className="max-w-[1200px] mx-auto flex flex-col items-center text-center gap-8">
           <span className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500">
@@ -438,7 +450,6 @@ export default function Home() {
       </section>
       */}
 
-      {/* Why Choose Us Section */}
       <section ref={whyUsRef} className="relative z-10 py-32 px-6 md:px-16 bg-[#fcfcfc] dark:bg-[#070708]">
         <div className="max-w-[1200px] mx-auto flex flex-col items-center text-center gap-12">
           
@@ -451,10 +462,8 @@ export default function Home() {
             </h2>
           </div>
 
-          {/* SVG Arc and Icon */}
           <div className="relative w-full max-w-[500px] aspect-[2/1] flex items-end justify-center overflow-visible mt-12 mb-6">
             <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible z-0" viewBox="0 0 500 250">
-              {/* Sleek static solid blue arc line */}
               <path
                 d="M 0,250 A 250,250 0 0 1 500,250"
                 fill="none"
@@ -463,7 +472,6 @@ export default function Home() {
               />
             </svg>
 
-            {/* Central Clock/Active Pill Icon Container */}
             <div className="absolute top-0 -translate-y-1/2 z-10 w-24 h-24 overflow-visible flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -474,7 +482,6 @@ export default function Home() {
                   transition={{ type: "spring", stiffness: 300, damping: 24 }}
                   className="w-24 h-24 rounded-full bg-[#0047FF] shadow-2xl shadow-blue-500/30 flex items-center justify-center text-white cursor-pointer overflow-hidden"
                 >
-                  {/* Floating/bobbing hover-like animation for the active icon */}
                   <motion.div
                     animate={{ y: [0, -5, 0] }}
                     transition={{
@@ -491,7 +498,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Explanatory Narrative Content Wrapper */}
           <div className="min-h-[140px] md:min-h-[100px] flex items-center justify-center w-full max-w-3xl mt-4">
             <AnimatePresence mode="wait">
               <motion.div
@@ -512,7 +518,6 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          {/* Staggered Interactive Numbered Pills */}
           <motion.div 
             initial="hidden"
             whileInView="visible"
@@ -560,24 +565,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Expertise */}
       <section id="services" className="relative z-10">
         <ExpertiseScroll />
       </section>
 
-      {/* Parallax Showcase - commented out to hide the mountain parallax */}
-      {/*
-      <section>
-        <ParallaxComponent />
-      </section>
-      */}
-
-      {/* Process Section */}
       <div className="process-section-wrapper w-full relative z-10">
         <ParallaxScrollFeatureSection steps={process} />
       </div>
 
-      {/* FOUNDER / BEHIND THE STUDIO \u2014 moved to About page, keep code here */}
       {/*
       <section className="relative z-10 py-28 px-6 md:px-16 bg-zinc-50 dark:bg-[#0a0a0a] border-t border-zinc-100 dark:border-zinc-800">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
@@ -636,21 +631,6 @@ export default function Home() {
       </section>
       */}
 
-      {/* Testimonials (Hidden for launch)
-      <section className="relative z-10 py-24 px-6 md:px-16 max-w-[1400px] mx-auto border-t border-zinc-100 dark:border-zinc-800">
-        <div className="flex items-center gap-4 mb-14">
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-            <TextReveal>Client Stories</TextReveal>
-          </h2>
-          <span className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500">
-            <span className="w-1.5 h-1.5 bg-yellow-400 rounded-sm" /> Testimonial
-          </span>
-        </div>
-        <TestimonialCarousel />
-      </section>
-      */}
-
-      {/* ──── Latest Trends & Insights ─────────────────────────────────── */}
       <section className="relative z-10 py-24 px-6 md:px-16 bg-zinc-50 dark:bg-[#070708] border-t border-zinc-100 dark:border-zinc-900/50">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
@@ -703,6 +683,7 @@ export default function Home() {
                       target.src = "/hero_gradient_bg.png";
                     }}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
                 </div>
@@ -732,7 +713,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ──── Let’s Keep in Touch ─────────────────────────────────────── */}
       <section className="relative z-10 py-16 md:py-28 px-6 md:px-16 bg-white dark:bg-[#070708]">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
@@ -782,7 +762,6 @@ export default function Home() {
   );
 }
 
-// ─── Inline Contact Form Component ────────────────────────────────────────────
 function HomeContactForm() {
   const [hcf, setHcf] = useState({ name: "", email: "", company: "", service: "", message: "" });
   const [hcfSubmitting, setHcfSubmitting] = useState(false);

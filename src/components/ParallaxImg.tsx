@@ -23,7 +23,7 @@ export default function ParallaxImg({ src, alt, className }: { src: string; alt:
     };
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const { scrollYProgress } = useScroll({ target: mounted ? ref : undefined, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.2, 1.05, 1.2]);
 

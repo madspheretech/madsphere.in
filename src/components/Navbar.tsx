@@ -60,7 +60,7 @@ export default function Navbar() {
                   <motion.div
                     layoutId="activeNavPill"
                     className="absolute inset-0 bg-[#0047FF] rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
                   />
                 )}
               </Link>

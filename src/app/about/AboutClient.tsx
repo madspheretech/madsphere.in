@@ -23,47 +23,14 @@ export default function AboutClient() {
   const { scrollYProgress } = useScroll({ target: mounted ? containerRef : undefined, offset: ["start start", "end start"] });
   const { scrollYProgress: introProgress } = useScroll({ target: mounted ? introRef : undefined, offset: ["start start", "end start"] });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 50, damping: 18, restDelta: 0.0005 });
   const smoothIntroProgress = useSpring(introProgress, { stiffness: 50, damping: 18, restDelta: 0.0005 });
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const circleScale = useTransform(smoothIntroProgress, [0, 0.85], [1, 26]);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const textOpacity = useTransform(smoothIntroProgress, [0, 0.35], [1, 0]);
 
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-[#070708] pb-20 overflow-x-hidden" ref={containerRef}>
-      
 
-      {/* SPHERE ZOOM INTRO — hidden, keep code */
-      /*
-      <div ref={introRef} className="relative h-[250vh] w-full z-20">
-        <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#070708] dark:bg-zinc-950 flex items-center justify-center">
-
-          <motion.div
-            style={{ scale: circleScale, willChange: "transform" }}
-            className="w-[200px] h-[200px] md:w-[360px] md:h-[360px] rounded-full bg-zinc-50 dark:bg-[#070708] border border-zinc-700/20 dark:border-zinc-800 shadow-2xl flex items-center justify-center relative"
-          >
-            <motion.div
-              style={{ opacity: textOpacity }}
-              className="flex flex-col items-center gap-4 text-center select-none px-4 md:px-6"
-            >
-              <span className="text-zinc-500 dark:text-zinc-500 font-bold tracking-[0.3em] text-[10px] uppercase">
-                MADSPHERE
-              </span>
-              <h2 className="text-zinc-900 dark:text-white text-xl md:text-3xl font-semibold leading-tight font-sans tracking-tight">
-                we discover.<br/>
-                we design.<br/>
-                we disrupt.
-              </h2>
-            </motion.div>
-          </motion.div>
-
-        </div>
-      </div>
-      */}
-
-      {/* Hero */}
       <SectionBlurIn>
       <section className="px-6 md:px-16 max-w-[1200px] mx-auto pt-32 mb-20 text-center relative z-10">
         <div className="flex justify-center items-center gap-2 mb-6">
@@ -83,7 +50,6 @@ export default function AboutClient() {
           <p className="mt-4">{aboutHero.desc3}</p>
         </div>
 
-        {/* Hide for now: works page hidden */}
         {false && (
           <div className="flex justify-center mt-10">
             <motion.button 
@@ -107,7 +73,6 @@ export default function AboutClient() {
       </section>
       </SectionBlurIn>
 
-      {/* What drives us */}
       <SectionBlurIn delay={0.05}>
       <section className="px-6 md:px-16 max-w-[1500px] mx-auto mb-32 relative z-10">
         <div className="flex items-center gap-4 mb-12">
@@ -152,12 +117,10 @@ export default function AboutClient() {
       </section>
       </SectionBlurIn>
 
-      {/* Values Section */}
       <SectionBlurIn delay={0.05}>
       <section className="max-w-[1500px] mx-auto px-6 md:px-12 mb-32 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start pt-8">
 
-          {/* Left: animated heading */}
           <div className="flex flex-col gap-6">
             <motion.span
               initial={{ opacity: 0, x: -16 }}
@@ -178,7 +141,6 @@ export default function AboutClient() {
             </h2>
           </div>
 
-          {/* Right: animated value rows */}
           <div className="flex flex-col w-full divide-y divide-zinc-200/60 dark:divide-zinc-800/60 pt-8 lg:pt-0" onMouseLeave={() => setHoveredValue(null)}>
             {aboutValues.map((item, i) => {
               const isDimmed = hoveredValue !== null && hoveredValue !== i;
@@ -196,14 +158,12 @@ export default function AboutClient() {
                   onMouseEnter={() => setHoveredValue(i)}
                   className="flex flex-col md:flex-row gap-6 md:gap-12 items-start py-8 first:pt-0 last:pb-0 group cursor-default transition-all duration-300"
                 >
-                  {/* Left Column: Icon + label (Mission / Vision) */}
                   <div className="flex items-center gap-4 w-full md:w-56 shrink-0">
                     <motion.div
                       whileHover={{ rotate: 180, scale: 1.15 }}
                       transition={{ type: "spring", stiffness: 200, damping: 15 }}
                       className="w-10 h-10 rounded-full bg-[#0047FF] text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/25"
                     >
-                      {/* White 4-pointed sparkle icon */}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 0C12 6.62742 17.3726 12 24 12C17.3726 12 12 17.3726 12 24C12 17.3726 6.62742 12 0 12C6.62742 12 12 6.62742 12 0Z" fill="currentColor"/>
                       </svg>
@@ -214,7 +174,6 @@ export default function AboutClient() {
                     </span>
                   </div>
 
-                  {/* Right Column: Title + Text description */}
                   <div className="flex-1 flex flex-col gap-2">
                     <h3 className="text-xl md:text-2xl font-extrabold text-zinc-950 dark:text-zinc-50 leading-tight">
                       {item.title}

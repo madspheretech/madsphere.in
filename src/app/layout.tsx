@@ -18,13 +18,23 @@ const serifFont = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL("https://madsphere.in"),
   title: {
-    default: "Madsphere | Premium Creative Branding & Digital Agency",
+    default: "Madsphere | Premium Creative Branding & Digital Agency | Mumbai & Jodhpur",
     template: "%s | Madsphere Studio",
   },
-  description: "MadSphere is a premium digital design and branding agency delivering high-fidelity interactive websites, brand strategy, creative content, and performance marketing in Mumbai.",
+  description: "MadSphere is a premium digital design and branding agency in Mumbai & Jodhpur, delivering interactive websites, brand strategy, AISEO, and creative marketing campaigns.",
   keywords: [
     "creative branding agency",
     "branding studio mumbai",
+    "branding agency jodhpur",
+    "best agency in jodhpur",
+    "best agency in mumbai",
+    "best branding agency in jodhpur",
+    "best web design agency in jodhpur",
+    "best branding agency in mumbai",
+    "best web design agency in mumbai",
+    "madsphere",
+    "medsphere",
+    "madspere",
     "premium digital design studio",
     "interactive 3D web design",
     "UI UX design studio mumbai",
@@ -33,13 +43,24 @@ export const metadata: Metadata = {
     "luxury web design",
     "performance marketing agency mumbai",
     "creative strategist",
-    "custom webflow development"
+    "custom webflow development",
+    "AISEO",
+    "AEO",
+    "GEO",
+    "LLM search engine optimization"
   ],
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "200x200" },
+    ],
+    apple: "/icon.png",
+  },
   openGraph: {
-    title: "Madsphere | Premium Creative Branding & Digital Agency",
+    title: "Madsphere | Premium Creative Branding & Digital Agency | Mumbai & Jodhpur",
     description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing for ambitious founders.",
     url: "https://madsphere.in",
     siteName: "MadSphere Studio",
@@ -56,7 +77,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Madsphere | Premium Creative Branding & Digital Agency",
+    title: "Madsphere | Premium Creative Branding & Digital Agency | Mumbai & Jodhpur",
     description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing for ambitious founders.",
     images: ["/mascot.png"],
   },
@@ -70,6 +91,11 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  verification: {
+    google: "WoxCA5uP2NlP2Es0PpKyM8Snww3FP3yl6dzF_M92OZU",
+    other: {
+    }
   },
 };
 
@@ -102,6 +128,82 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "ProfessionalService",
+                "name": "MadSphere",
+                "alternateName": ["Madsphere", "Medsphere", "Madspere", "Madsphere Studio"],
+                "url": "https://madsphere.in",
+                "logo": "https://madsphere.in/logo.png",
+                "image": "https://madsphere.in/mascot.png",
+                "description": "MadSphere is a premium digital design and branding agency in Mumbai & Jodhpur, delivering interactive websites, brand strategy, AISEO, and creative marketing campaigns.",
+                "areaServed": [
+                  { "@type": "AdministrativeArea", "name": "Mumbai" },
+                  { "@type": "AdministrativeArea", "name": "Jodhpur" },
+                  { "@type": "AdministrativeArea", "name": "Maharashtra" },
+                  { "@type": "AdministrativeArea", "name": "Rajasthan" },
+                  { "@type": "AdministrativeArea", "name": "India" },
+                  { "@type": "AdministrativeArea", "name": "Global" }
+                ],
+                "knowsAbout": [
+                  "Brand Strategy",
+                  "Creative Design",
+                  "Website Design",
+                  "Next.js Development",
+                  "WebGL",
+                  "Digital Marketing",
+                  "Social Media Marketing",
+                  "Performance Ads",
+                  "Search Engine Optimization",
+                  "Answer Engine Optimization",
+                  "AISEO",
+                  "GEO",
+                  "E-E-A-T"
+                ],
+                "founders": [
+                  {
+                    "@type": "Person",
+                    "name": "Himesh Choudhary"
+                  }
+                ],
+                "location": [
+                  {
+                    "@type": "Place",
+                    "name": "Mumbai Office",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "addressLocality": "Mumbai",
+                      "addressRegion": "Maharashtra",
+                      "addressCountry": "IN"
+                    }
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "Jodhpur Office",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "addressLocality": "Jodhpur",
+                      "addressRegion": "Rajasthan",
+                      "addressCountry": "IN"
+                    }
+                  }
+                ],
+                "contactPoint": {
+                  "@type": "ContactPoint",
+                  "contactType": "customer service",
+                  "email": "hello@madsphere.in",
+                  "telephone": "+91-93702-64247"
+                },
+                "sameAs": [
+                  "https://www.instagram.com/madsphere.co",
+                  "https://www.linkedin.com/company/madsphere/"
+                ]
+              })
+            }}
+          />
           <Preloader />
           <CustomCursor />
           <FloatingOrbs />
@@ -121,4 +223,3 @@ export default function RootLayout({
     </html>
   );
 }
-
