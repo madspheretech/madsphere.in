@@ -3,7 +3,7 @@ import ServicesClient from "./ServicesClient";
 import { faqs } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Our Services | Branding, Web Design & Digital Marketing | MadSphere",
+  title: "Our Services | Branding & Web Design | MadSphere",
   description: "Discover premium creative services by MadSphere, the best agency in Jodhpur & Mumbai. High-converting Next.js web design, brand strategy, content creation, and paid performance marketing.",
   keywords: [
     "best agency in jodhpur",

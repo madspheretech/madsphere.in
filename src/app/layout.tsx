@@ -18,10 +18,10 @@ const serifFont = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL("https://madsphere.in"),
   title: {
-    default: "Madsphere | Premium Creative Branding & Digital Agency | Mumbai & Jodhpur",
+    default: "Madsphere | Branding & Web Design | Mumbai & Jodhpur",
     template: "%s | Madsphere Studio",
   },
-  description: "MadSphere is a premium digital design and branding agency in Mumbai & Jodhpur, delivering interactive websites, brand strategy, AISEO, and creative marketing campaigns.",
+  description: "MadSphere is a premium branding and design studio in Mumbai & Jodhpur, building high-end interactive websites and creative marketing campaigns.",
   keywords: [
     "creative branding agency",
     "branding studio mumbai",

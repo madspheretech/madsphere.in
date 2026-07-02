@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CareersClient from "./CareersClient";
 
 export const metadata: Metadata = {
-  title: "Career Inquiries | Join the MadSphere Team | Mumbai & Jodhpur",
+  title: "Careers | Join the MadSphere Team | Mumbai & Jodhpur",
   description: "Join the MadSphere team as a Creative Strategist, UI/UX Designer, or Fullstack Next.js Developer in Mumbai or Jodhpur. See our open positions and apply today.",
   keywords: [
     "best agency in jodhpur",
