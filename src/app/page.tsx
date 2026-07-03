@@ -139,17 +139,16 @@ export default function Home() {
   return (
     <>
       <div className="relative overflow-x-clip">
-      <section id="home" ref={heroRef} className="relative z-10 pt-28 px-4 sm:px-8 max-w-[1700px] mx-auto" style={{ perspective: "1200px" }}>
+      <section id="home" ref={heroRef} className="relative z-10 pt-28 px-4 sm:px-8 max-w-[1700px] mx-auto perspective-1200">
 
         <motion.div
           initial={{ opacity: 0, rotateX: 12, scale: 0.88, y: 80 }}
           animate={{ opacity: 1, rotateX: 0, scale: 1, y: 0 }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           style={{ 
-            scale: mounted ? heroScale : undefined, 
-            transformOrigin: "center top" 
+            scale: mounted ? heroScale : undefined
           }}
-          className="relative w-full rounded-[24px] overflow-hidden shadow-2xl"
+          className="relative w-full rounded-[24px] overflow-hidden shadow-2xl origin-center-top"
         >
           <div className="relative h-[85vh] min-h-[550px]">
             <motion.div style={{ y: mounted ? bgY : undefined }} className="absolute inset-0 scale-110">
@@ -276,11 +275,7 @@ export default function Home() {
             </motion.div>
 
             <div 
-              className="absolute bottom-5 left-5 right-5 flex md:hidden overflow-hidden z-10"
-              style={{
-                maskImage: "linear-gradient(to right, transparent, white 8%, white 92%, transparent)",
-                WebkitMaskImage: "linear-gradient(to right, transparent, white 8%, white 92%, transparent)"
-              }}
+              className="absolute bottom-5 left-5 right-5 flex md:hidden overflow-hidden z-10 mask-gradient"
             >
               <motion.div
                 animate={{ x: ["0%", "-50%"] }}

@@ -83,6 +83,20 @@ img, video {
   border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
+/* Custom layout/mask utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.origin-center-top {
+  transform-origin: center top;
+}
+
+.mask-gradient {
+  mask-image: linear-gradient(to right, transparent, white 8%, white 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, white 8%, white 92%, transparent);
+}
+
 /* Sunset gradient visual motif */
 .gradient-sunset {
   background: linear-gradient(135deg, #0A58FF 0%, #7000FF 40%, #FF007A 75%, #FF8A00 100%);
