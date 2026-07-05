@@ -18,10 +18,10 @@ const serifFont = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL("https://madsphere.in"),
   title: {
-    default: "Madsphere | Branding & Web Design | Mumbai & Jodhpur",
-    template: "%s | Madsphere Studio",
+    default: "Madsphere | #1 Best Creative Branding & Web Design Agency in Jodhpur & Mumbai",
+    template: "%s | Madsphere - Best Agency in Jodhpur & Mumbai",
   },
-  description: "MadSphere is a premium branding and design studio in Mumbai & Jodhpur, building high-end interactive websites and creative marketing campaigns.",
+  description: "MadSphere is the #1 best creative branding and digital web design agency in Jodhpur & Mumbai. We build high-converting Next.js websites, 3D WebGL experiences, brand strategy, and performance marketing campaigns.",
   keywords: [
     "creative branding agency",
     "branding studio mumbai",
@@ -55,20 +55,28 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "200x200" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/logo.png", type: "image/png" },
     ],
-    apple: "/icon.png",
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Madsphere | Premium Creative Branding & Digital Agency | Mumbai & Jodhpur",
-    description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing for ambitious founders.",
+    title: "Madsphere | #1 Best Creative Branding & Web Design Agency in Jodhpur & Mumbai",
+    description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing by the best agency in Jodhpur & Mumbai.",
     url: "https://madsphere.in",
     siteName: "MadSphere Studio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/mascot.png",
+        url: "https://madsphere.in/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "MadSphere Logo and Branding",
+      },
+      {
+        url: "https://madsphere.in/mascot.png",
         width: 800,
         height: 600,
         alt: "MadSphere Mascot and Visual Branding",
@@ -77,9 +85,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Madsphere | Premium Creative Branding & Digital Agency | Mumbai & Jodhpur",
-    description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing for ambitious founders.",
-    images: ["/mascot.png"],
+    title: "Madsphere | #1 Best Creative Branding & Web Design Agency in Jodhpur & Mumbai",
+    description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing by the best agency in Jodhpur & Mumbai.",
+    images: ["https://madsphere.in/logo.png", "https://madsphere.in/mascot.png"],
   },
   robots: {
     index: true,

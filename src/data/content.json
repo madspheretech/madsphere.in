@@ -1,13 +1,13 @@
 {
   "hero": {
     "title": "Brands That Can't Be Ignored.",
-    "subtitle": "We help emerging brands build identity systems, digital experiences, and marketing that actually feels like them.",
-    "img": "https://i.postimg.cc/hPyXv0Vj/Chat-GPT-Image-Jun-23-2026-07-50-00-PM.png"
+    "subtitle": "Madsphere is the #1 best creative branding and digital web design agency in Jodhpur & Mumbai. We help ambitious founders build identity systems, custom 3D web experiences, and performance marketing that actually feels like them.",
+    "img": "/hero_gradient_bg.png"
   },
   "aboutHero": {
-    "title": "We started this because we thought brands deserved more.",
-    "desc1": "MadSphere is a branding studio — for founders, startups, and anyone building something they actually believe in.",
-    "desc2": "Every project starts with one question: what does this brand need to say, and who needs to hear it? From there, we build.",
+    "title": "The Best Creative Branding & Web Design Agency in Jodhpur & Mumbai.",
+    "desc1": "MadSphere is a premier digital branding studio and creative marketing agency — founded in Jodhpur & Mumbai for founders, startups, and ambitious businesses.",
+    "desc2": "Every project starts with one question: what does this brand need to say, and who needs to hear it? From our offices in Jodhpur and Mumbai, we design high-converting Next.js websites, visual identities, and marketing campaigns.",
     "desc3": "We're young, we're hungry, and we think the best work happens when ego stays out of the room.",
     "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&fit=crop"
   },
@@ -46,7 +46,7 @@
     }
   ],
   "servicesHero": {
-    "title": "Services for brands that give a damn.",
+    "title": "Premium Services by the Best Creative Agency in Jodhpur & Mumbai.",
     "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&fit=crop"
   },
   "servicesList": [
