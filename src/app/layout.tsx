@@ -52,14 +52,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  icons: {
-    icon: [
-      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
-      { url: '/favicon.ico', sizes: 'any' },
-    ],
-    shortcut: '/favicon.ico',
-    apple: '/apple-icon.png',
-  },
+  // Icons are declared manually in the HTML <head> in layout.tsx
+  // to avoid Next.js appending cache-busting query strings (?favicon.xxx)
+  // which Google ignores for favicon indexing.
   openGraph: {
     title: "Madsphere | #1 Best Creative Branding & Web Design Agency in Jodhpur & Mumbai",
     description: "High-end visual branding, interactive Next.js web experiences, and results-driven digital marketing by the best agency in Jodhpur & Mumbai.",
