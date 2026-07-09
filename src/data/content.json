@@ -2,7 +2,7 @@
   "hero": {
     "title": "Brands That Can't Be Ignored.",
     "subtitle": "Madsphere is the #1 best creative branding and digital web design agency in Jodhpur & Mumbai. We help ambitious founders build identity systems, custom 3D web experiences, and performance marketing that actually feels like them.",
-    "img": "/hero_gradient_bg.png"
+    "img": "/hero_moon_doodle.png"
   },
   "aboutHero": {
     "title": "The Best Creative Branding & Web Design Agency in Jodhpur & Mumbai.",
@@ -15,22 +15,22 @@
     {
       "title": "Strategy before everything.",
       "desc": "Design without a reason is just decoration. Every colour, font, and image we use has a job to do.",
-      "img": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&fit=crop"
+      "img": "/process_doodle_01.png"
     },
     {
       "title": "Craft over template.",
       "desc": "We don't do templates. Every project — identity, website, campaign — starts from zero and gets the attention it deserves.",
-      "img": "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=600&fit=crop"
+      "img": "/process_doodle_02.png"
     },
     {
       "title": "Culture drives creativity.",
       "desc": "The best brands understand the culture they live in. We help brands stay relevant without losing their identity.",
-      "img": "https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&fit=crop"
+      "img": "/process_doodle_03.png"
     },
     {
       "title": "Honest partnership.",
       "desc": "We keep it real. Say what we'll do, do what we said, and never pretend to be bigger than we are.",
-      "img": "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=600&fit=crop"
+      "img": "/process_doodle_04.png"
     }
   ],
   "aboutValues": [
@@ -304,27 +304,27 @@
     {
       "id": "01",
       "label": "Brand Strategy",
-      "img": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=200&fit=crop"
+      "img": "/images/expertise_01.png"
     },
     {
       "id": "02",
       "label": "Creative Design",
-      "img": "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=200&fit=crop"
+      "img": "/images/expertise_02.png"
     },
     {
       "id": "03",
       "label": "Social Media Marketing",
-      "img": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=200&fit=crop"
+      "img": "/images/expertise_03.png"
     },
     {
       "id": "04",
       "label": "Website Design",
-      "img": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=200&fit=crop"
+      "img": "/images/expertise_05.png"
     },
     {
       "id": "05",
       "label": "Digital Marketing",
-      "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=200&fit=crop"
+      "img": "/images/expertise_04.png"
     }
   ],
   "socials": [
@@ -355,7 +355,7 @@
         "Messaging",
         "Identity"
       ],
-      "img": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=900&fit=crop",
+      "img": "/images/expertise_01.png",
       "accent": "#0047FF"
     },
     {
@@ -366,7 +366,7 @@
         "Brand Systems",
         "Art Direction"
       ],
-      "img": "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=900&fit=crop",
+      "img": "/images/expertise_02.png",
       "accent": "#DB2777"
     },
     {
@@ -377,7 +377,7 @@
         "Instagram",
         "Strategy"
       ],
-      "img": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=900&fit=crop",
+      "img": "/images/expertise_03.png",
       "accent": "#059669"
     },
     {
@@ -388,7 +388,7 @@
         "Google",
         "Performance"
       ],
-      "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=900&fit=crop",
+      "img": "/images/expertise_04.png",
       "accent": "#7C3AED"
     },
     {
@@ -399,7 +399,7 @@
         "Next.js",
         "E-Commerce"
       ],
-      "img": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=900&fit=crop",
+      "img": "/images/expertise_05.png",
       "accent": "#D97706"
     },
     {
@@ -410,7 +410,7 @@
         "Brand Films",
         "Short-Form"
       ],
-      "img": "https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?q=80&w=900&fit=crop",
+      "img": "/images/expertise_06.svg",
       "accent": "#DC2626"
     }
   ],
@@ -507,25 +507,25 @@
       "step": "01",
       "title": "Discovery",
       "desc": "We figure out who you are, what's going on in your market, and what you're actually trying to achieve. No assumptions. Just listening.",
-      "img": "/process_step_01.png"
+      "img": "/process_doodle_01.png"
     },
     {
       "step": "02",
       "title": "Strategy",
       "desc": "Now we decide where you're headed. Positioning, messaging, the whole direction — mapped out so there's no guesswork later.",
-      "img": "/process_step_02.png"
+      "img": "/process_doodle_02.png"
     },
     {
       "step": "03",
       "title": "Create",
       "desc": "This is where it all becomes real. Designs get built, words get written, videos get shot — everything has a reason for being there.",
-      "img": "/process_step_03.png"
+      "img": "/process_doodle_03.png"
     },
     {
       "step": "04",
       "title": "Launch & Grow",
       "desc": "We put it live, see how it lands, and keep making it better. Good work isn't a one-time thing — it's a cycle.",
-      "img": "/process_step_04.png"
+      "img": "/process_doodle_04.png"
     }
   ],
   "testimonials": [

@@ -146,7 +146,7 @@ export default function CareersClient() {
           <div className="lg:col-span-3 flex justify-center">
             <Tilt3D className="w-full max-w-[320px] aspect-square rounded-[2rem] overflow-hidden shadow-2xl relative border border-zinc-200 dark:border-zinc-800">
               <img
-                src="/images/careers_portrait.png"
+                src="/images/careers_doodle.png"
                 alt="MadSphere Creative Team Portrait"
                 className="w-full h-full object-cover"
                 draggable={false}

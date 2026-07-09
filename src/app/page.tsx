@@ -185,10 +185,10 @@ export default function Home() {
             </div>
 
             <motion.div style={{ y: mounted ? textY : undefined, opacity: mounted ? textOpacity : undefined, pointerEvents: mounted ? textPointerEvents : undefined }} className="absolute left-8 right-8 bottom-[150px] md:bottom-[160px] md:right-auto z-20 max-w-2xl pointer-events-auto">
-              <h1 className="text-3xl md:text-5xl lg:text-6xl text-white font-semibold leading-[1.1] tracking-tight mb-3">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl text-[#0B2E83] font-bold leading-[1.1] tracking-tight mb-3">
                 <TextReveal>{hero.title}</TextReveal>
               </h1>
-              <p className="text-sm md:text-base text-white/70 max-w-lg leading-relaxed font-sans hidden md:block mb-6">
+              <p className="text-sm md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold hidden md:block mb-6">
                 {hero.subtitle}
               </p>
               <motion.button

@@ -13,7 +13,6 @@ export default function AboutClient() {
   const [hoveredPrinciple, setHoveredPrinciple] = useState<number | null>(null);
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const introRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -21,12 +20,8 @@ export default function AboutClient() {
   }, []);
 
   const { scrollYProgress } = useScroll({ target: mounted ? containerRef : undefined, offset: ["start start", "end start"] });
-  const { scrollYProgress: introProgress } = useScroll({ target: mounted ? introRef : undefined, offset: ["start start", "end start"] });
 
   const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 50, damping: 18, restDelta: 0.0005 });
-  const smoothIntroProgress = useSpring(introProgress, { stiffness: 50, damping: 18, restDelta: 0.0005 });
-  const circleScale = useTransform(smoothIntroProgress, [0, 0.85], [1, 26]);
-  const textOpacity = useTransform(smoothIntroProgress, [0, 0.35], [1, 0]);
 
   return (
     <main className="min-h-screen bg-zinc-50 dark:bg-[#070708] pb-20 overflow-x-hidden" ref={containerRef}>

@@ -185,28 +185,28 @@ export const ParallaxScrollFeatureSection = ({
           id: "1",
           title: "Discovery",
           description: "We figure out who you are, what's going on in your market, and what you're actually trying to achieve. No assumptions. Just listening.",
-          imageUrl: '/process_step_01.png',
+          imageUrl: '/process_doodle_01.png',
           stepNum: "01"
         },
         {
           id: "2",
           title: "Strategy",
           description: "Now we decide where you're headed. Positioning, messaging, the whole direction — mapped out so there's no guesswork later.",
-          imageUrl: '/process_step_02.png',
+          imageUrl: '/process_doodle_02.png',
           stepNum: "02"
         },
         {
           id: "3",
           title: "Create",
           description: "This is where it all becomes real. Designs get built, words get written, videos get shot — everything has a reason for being there.",
-          imageUrl: '/process_step_03.png',
+          imageUrl: '/process_doodle_03.png',
           stepNum: "03"
         },
         {
           id: "4",
           title: "Launch & Grow",
           description: "We put it live, see how it lands, and keep making it better. Good work isn't a one-time thing — it's a cycle.",
-          imageUrl: '/process_step_04.png',
+          imageUrl: '/process_doodle_04.png',
           stepNum: "04"
         }
       ];
