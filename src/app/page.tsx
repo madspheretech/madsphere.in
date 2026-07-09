@@ -157,7 +157,7 @@ export default function Home() {
                 alt="Madsphere Cinematic Hero Background"
                 fill
                 priority
-                className="object-cover"
+                className="object-cover object-[78%_center] md:object-center"
                 sizes="100vw"
               />
             </motion.div>
@@ -176,7 +176,7 @@ export default function Home() {
                   animate={{ opacity: 1, x: 0, y: 0, rotateY: 0 }}
                   transition={{ delay: 1.2 + i * 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ scale: 1.1 }}
-                  className="w-10 h-10 bg-white/30 backdrop-blur-md border border-white/20 rounded-lg flex items-center justify-center text-white text-sm font-semibold"
+                  className="w-10 h-10 bg-white/70 backdrop-blur-md border border-zinc-200/50 rounded-lg flex items-center justify-center text-[#0B2E83] text-sm font-semibold dark:bg-white/10 dark:border-white/10 dark:text-white"
                   data-cursor
                 >
                   {socialIconMap[label] || label}
@@ -184,11 +184,11 @@ export default function Home() {
               ))}
             </div>
 
-            <motion.div style={{ y: mounted ? textY : undefined, opacity: mounted ? textOpacity : undefined, pointerEvents: mounted ? textPointerEvents : undefined }} className="absolute left-8 right-8 bottom-[150px] md:bottom-[160px] md:right-auto z-20 max-w-2xl pointer-events-auto">
-              <h1 className="text-3xl md:text-5xl lg:text-6xl text-[#0B2E83] font-bold leading-[1.1] tracking-tight mb-3">
+            <motion.div style={{ y: mounted ? textY : undefined, opacity: mounted ? textOpacity : undefined, pointerEvents: mounted ? textPointerEvents : undefined }} className="absolute left-6 right-6 bottom-[125px] md:bottom-[160px] md:left-8 md:right-auto z-20 max-w-2xl pointer-events-auto">
+              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-[#0B2E83] font-bold leading-[1.1] tracking-tight mb-3">
                 <TextReveal>{hero.title}</TextReveal>
               </h1>
-              <p className="text-sm md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold hidden md:block mb-6">
+              <p className="text-xs md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold mb-6">
                 {hero.subtitle}
               </p>
               <motion.button
