@@ -12,9 +12,9 @@ Config file: `src/data/content.json`
 --------------------------------------------------------------------------------
 1. HERO & GENERAL BACKGROUNDS
 --------------------------------------------------------------------------------
-* IMAGE: /hero_moon_doodle.png
-  - Description: The clean white stickman pointing at the flag on the moon (Hero Background).
-  - Target file: `src/data/content.json` (Line 7, key: "hero.img")
+* IMAGE: /hero_spotlight_doodle.png
+  - Description: The clean cool stickman wearing sunglasses in the spotlight (Hero Background).
+  - Target file: `src/data/content.json` (Line 5, key: "hero.img")
   - Occurrence count: 1 time.
 
 * IMAGE: /images/services_hero.png

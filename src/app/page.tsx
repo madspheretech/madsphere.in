@@ -157,6 +157,7 @@ export default function Home() {
                 alt="Madsphere Cinematic Hero Background"
                 fill
                 priority
+                unoptimized
                 className="object-cover object-[78%_center] md:object-center"
                 sizes="100vw"
               />
