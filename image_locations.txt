@@ -17,7 +17,7 @@ Config file: `src/data/content.json`
   - Target file: `src/data/content.json` (Line 5, key: "hero.img")
   - Occurrence count: 1 time.
 
-* IMAGE: /images/services_hero.png
+* IMAGE: /images/services_hero_v2.png
   - Description: Widescreen horizontal banner of collaborating stickmen for the Services page.
   - Target file: `src/data/content.json` (Line 50, key: "servicesHero.img")
   - Occurrence count: 1 time.
