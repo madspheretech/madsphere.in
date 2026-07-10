@@ -12,7 +12,7 @@ Config file: `src/data/content.json`
 --------------------------------------------------------------------------------
 1. HERO & GENERAL BACKGROUNDS
 --------------------------------------------------------------------------------
-* IMAGE: /hero_spotlight_doodle.png
+* IMAGE: /hero_spotlight_v2.png
   - Description: The clean cool stickman wearing sunglasses in the spotlight (Hero Background).
   - Target file: `src/data/content.json` (Line 5, key: "hero.img")
   - Occurrence count: 1 time.
