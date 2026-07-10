@@ -310,60 +310,49 @@ export default function CareersClient() {
       </section>
       </SectionBlurIn>
 
-      {/* 5. Send us your CV banner Section */}
       <section data-cursor-square="Say Hi !" className="w-full bg-[#050505] text-white pt-24 pb-20 relative overflow-hidden lg:cursor-none">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-16 flex flex-col items-center text-center relative z-10">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full opacity-[0.06] pointer-events-none"
-            style={{ background: "radial-gradient(circle, #0047FF 0%, transparent 70%)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full opacity-[0.06] pointer-events-none"
+          style={{ background: "radial-gradient(circle, #0047FF 0%, transparent 70%)" }} />
 
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 relative z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 leading-tight">
-            <span>Send us</span>
-            <motion.span
-              initial={{ opacity: 0, scale: 0.8, rotate: -15, y: 30 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: -6, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.25, rotate: 0, zIndex: 30 }}
-              whileTap={{ scale: 0.9 }}
-              transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
-              className="inline-flex w-12 h-12 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white/20 align-middle shadow-md shrink-0 cursor-pointer"
-            >
-              <img src={careerEnquiry.img1} className="w-full h-full object-cover" alt="MadSphere Team Member Avatar 1" loading="lazy" />
-            </motion.span>
-            <span>your CV at</span>
-            <motion.span
-              initial={{ opacity: 0, scale: 0.8, rotate: 15, y: 30 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 6, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.25, rotate: 0, zIndex: 30 }}
-              whileTap={{ scale: 0.9 }}
-              transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.25 }}
-              className="inline-flex w-12 h-12 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white/20 align-middle shadow-md shrink-0 cursor-pointer"
-            >
-              <img src={careerEnquiry.img2} className="w-full h-full object-cover" alt="MadSphere Team Member Avatar 2" loading="lazy" />
-            </motion.span>
-          </h2>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+          <div className="flex flex-col items-start text-left">
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight">
+              Send us your CV
+            </h2>
 
-          <p 
-            className="text-sm md:text-base text-zinc-400 max-w-xl mb-12 relative z-10 font-sans"
-            dangerouslySetInnerHTML={{ __html: careerEnquiry.text }}
-          />
+            <p 
+              className="text-sm md:text-base text-zinc-400 max-w-xl mb-12 font-sans"
+              dangerouslySetInnerHTML={{ __html: careerEnquiry.text }}
+            />
 
-          <motion.button
-            onClick={() => setApplyRole("General Inquiry / CV Submission")}
-            whileHover="hover"
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 350, damping: 15 }}
-            className="h-12 bg-yellow-400 hover:bg-yellow-500 text-black font-bold uppercase tracking-wider pl-6 pr-2 rounded-full text-xs transition-colors flex items-center gap-0 cursor-pointer shadow-lg shadow-yellow-500/20 relative z-10 shrink-0"
-          >
-            Send us your CV
-            <motion.span
-              variants={{ hover: { x: 2 } }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="ml-3 w-8 h-8 rounded-full bg-black/10 text-black flex items-center justify-center shrink-0"
+            <motion.button
+              onClick={() => setApplyRole("General Inquiry / CV Submission")}
+              whileHover="hover"
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 350, damping: 15 }}
+              className="h-12 bg-yellow-400 hover:bg-yellow-500 text-black font-bold uppercase tracking-wider pl-6 pr-2 rounded-full text-xs transition-colors flex items-center gap-0 cursor-pointer shadow-lg shadow-yellow-500/20 shrink-0"
             >
-              <ArrowRight className="w-3.5 h-3.5 text-black" />
-            </motion.span>
-          </motion.button>
+              Send us your CV
+              <motion.span
+                variants={{ hover: { x: 2 } }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="ml-3 w-8 h-8 rounded-full bg-black/10 text-black flex items-center justify-center shrink-0"
+              >
+                <ArrowRight className="w-3.5 h-3.5 text-black" />
+              </motion.span>
+            </motion.button>
+          </div>
+
+          <div className="flex justify-center items-center w-full">
+            <div className="relative w-full max-w-[450px] aspect-square rounded-[32px] overflow-hidden bg-white border border-white/10 p-6 flex items-center justify-center shadow-2xl">
+              <img 
+                src="/images/career_enquiry.png" 
+                alt="MadSphere Career Inquiry Doodle" 
+                className="w-full h-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
