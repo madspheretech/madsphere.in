@@ -185,11 +185,11 @@ export default function Home() {
               ))}
             </div>
 
-            <motion.div style={{ y: mounted ? textY : undefined, opacity: mounted ? textOpacity : undefined, pointerEvents: mounted ? textPointerEvents : undefined }} className="absolute left-6 right-6 bottom-[125px] md:bottom-[160px] md:left-8 md:right-auto z-20 max-w-2xl pointer-events-auto">
+            <motion.div style={{ y: mounted ? textY : undefined, opacity: mounted ? textOpacity : undefined, pointerEvents: mounted ? textPointerEvents : undefined, textShadow: "0 0 10px rgba(255, 255, 255, 0.95), 0 0 5px rgba(255, 255, 255, 0.95)" }} className="absolute left-6 right-6 bottom-[120px] md:bottom-[160px] md:left-8 md:right-auto z-20 max-w-2xl pointer-events-auto">
               <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-[#0B2E83] font-bold leading-[1.1] tracking-tight mb-3">
                 <TextReveal>{hero.title}</TextReveal>
               </h1>
-              <p className="text-xs md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold hidden md:block mb-6">
+              <p className="text-xs md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold block mb-6">
                 {hero.subtitle}
               </p>
               <motion.button
@@ -627,6 +627,7 @@ export default function Home() {
       </section>
       */}
 
+      {/*
       <section className="relative z-10 py-24 px-6 md:px-16 bg-zinc-50 dark:bg-[#070708] border-t border-zinc-100 dark:border-zinc-900/50">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
@@ -708,6 +709,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      */}
 
       <section className="relative z-10 py-16 md:py-28 px-6 md:px-16 bg-white dark:bg-[#070708]">
         <div className="max-w-[1400px] mx-auto">

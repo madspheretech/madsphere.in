@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   motion,
@@ -14,7 +14,12 @@ import { ease } from "@/lib/motion";
 function useTilt() {
   const rx = useSpring(useMotionValue(0), { stiffness: 280, damping: 28 });
   const ry = useSpring(useMotionValue(0), { stiffness: 280, damping: 28 });
-  const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isTouch) return;
     const r = e.currentTarget.getBoundingClientRect();
