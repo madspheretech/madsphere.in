@@ -166,7 +166,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50" />
             <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/40 to-transparent z-[5] pointer-events-none" />
 
-            <div className="absolute right-5 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
+            <div className="absolute right-5 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-2 z-10">
               {socials.map(({ label, href }, i) => (
                 <motion.a
                   key={label}
