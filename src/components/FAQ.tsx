@@ -82,7 +82,7 @@ export default function FAQ() {
             <img 
               src={faqContactImg} 
               alt="VR Developer Illustration" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain p-4 bg-white"
               loading="lazy"
             />
           </Tilt3D>
