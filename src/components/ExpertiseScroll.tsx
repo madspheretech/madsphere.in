@@ -85,8 +85,8 @@ export default function ExpertiseScroll() {
                             transition={{ duration: 0.3 }}
                             className="overflow-hidden pb-6 flex flex-col gap-4"
                           >
-                            <div className="rounded-xl overflow-hidden shadow-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                              <img src={ex.img} alt={ex.label} className="w-full aspect-[16/10] object-cover" loading="lazy" />
+                            <div className="rounded-xl overflow-hidden shadow-md bg-white dark:bg-white border border-zinc-200 dark:border-zinc-800">
+                              <img src={ex.img} alt={ex.label} className="w-full aspect-[16/10] object-contain p-2 bg-white" loading="lazy" />
                             </div>
                             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans font-medium">
                               {ex.desc}
@@ -152,9 +152,9 @@ export default function ExpertiseScroll() {
                 }}
                 onMouseMove={onMove}
                 onMouseLeave={onLeave}
-                className="rounded-xl overflow-hidden shadow-2xl cursor-pointer"
+                className="rounded-xl overflow-hidden shadow-2xl bg-white dark:bg-white cursor-pointer"
               >
-                <img src={item.img} alt={item.label} className="w-full aspect-[4/3] object-cover" draggable={false} loading="lazy" />
+                <img src={item.img} alt={item.label} className="w-full aspect-[4/3] object-contain p-4 bg-white" draggable={false} loading="lazy" />
               </motion.div>
 
               <motion.p
