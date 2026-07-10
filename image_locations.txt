@@ -1,0 +1,141 @@
+================================================================================
+                       MADSPHERE WEB - IMAGE & ASSETS GUIDE
+================================================================================
+
+This guide documents the locations, file paths, line references, and occurrences 
+of all visual assets in the MadSphere Web codebase. Use this file as a reference 
+whenever you want to swap, edit, or update images in the future.
+
+All paths are relative to the `/public` folder. 
+Config file: `src/data/content.json`
+
+--------------------------------------------------------------------------------
+1. HERO & GENERAL BACKGROUNDS
+--------------------------------------------------------------------------------
+* IMAGE: /hero_moon_doodle.png
+  - Description: The clean white stickman pointing at the flag on the moon (Hero Background).
+  - Target file: `src/data/content.json` (Line 7, key: "hero.img")
+  - Occurrence count: 1 time.
+
+* IMAGE: /images/services_hero.png
+  - Description: Widescreen horizontal banner of collaborating stickmen for the Services page.
+  - Target file: `src/data/content.json` (Line 50, key: "servicesHero.img")
+  - Occurrence count: 1 time.
+
+--------------------------------------------------------------------------------
+2. BRAND PRINCIPLES & PROCESS DOODLES (4 KEY STEPS)
+--------------------------------------------------------------------------------
+These 4 doodles are reused across the About Principles section, the main Process component,
+and the Parallax Scroll component. If you change one of these, replace the file directly on disk
+to automatically update all references.
+
+* IMAGE: /process_doodle_01.png
+  - Description: Step 01 / Discovery / Strategy before everything doodle (Magnifying glass).
+  - Line references in `content.json`:
+    * Line 18 (in "aboutPrinciples")
+    * Line 510 (in "process")
+  - React component fallback: `src/components/ui/parallax-scroll-feature-section.tsx` (Line 188)
+  - Occurrence count: 3 times.
+
+* IMAGE: /process_doodle_02.png
+  - Description: Step 02 / Strategy / Craft over template doodle (Drawing mockup wireframe).
+  - Line references in `content.json`:
+    * Line 24 (in "aboutPrinciples")
+    * Line 516 (in "process")
+  - React component fallback: `src/components/ui/parallax-scroll-feature-section.tsx` (Line 195)
+  - Occurrence count: 3 times.
+
+* IMAGE: /process_doodle_03.png
+  - Description: Step 03 / Create / Culture drives creativity doodle (Coding on laptop).
+  - Line references in `content.json`:
+    * Line 30 (in "aboutPrinciples")
+    * Line 522 (in "process")
+  - React component fallback: `src/components/ui/parallax-scroll-feature-section.tsx` (Line 202)
+  - Occurrence count: 3 times.
+
+* IMAGE: /process_doodle_04.png
+  - Description: Step 04 / Launch & Grow / Honest partnership doodle (Rocket launch button).
+  - Line references in `content.json`:
+    * Line 36 (in "aboutPrinciples")
+    * Line 528 (in "process")
+  - React component fallback: `src/components/ui/parallax-scroll-feature-section.tsx` (Line 209)
+  - Occurrence count: 3 times.
+
+--------------------------------------------------------------------------------
+3. CATEGORIES & EXPERTISE DOODLES (6 CATEGORIES)
+--------------------------------------------------------------------------------
+These images are used for both the Hero cards (rolling deck at the bottom of the home hero)
+and the main Expertise section list items.
+
+* IMAGE: /images/expertise_01.png
+  - Description: BRAND STRATEGY illustration (Stickman looking at map/blueprint).
+  - Line references in `content.json`:
+    * Line 307 (in "heroCards" Card 01)
+    * Line 358 (in "expertise" BRAND STRATEGY)
+  - Occurrence count: 2 times.
+
+* IMAGE: /images/expertise_02.png
+  - Description: CREATIVE DESIGN illustration (Stickman drawing on canvas).
+  - Line references in `content.json`:
+    * Line 312 (in "heroCards" Card 02)
+    * Line 369 (in "expertise" CREATIVE DESIGN)
+  - Occurrence count: 2 times.
+
+* IMAGE: /images/expertise_03.png
+  - Description: SOCIAL MEDIA MARKETING illustration (Stickman speaking into megaphone).
+  - Line references in `content.json`:
+    * Line 317 (in "heroCards" Card 03)
+    * Line 380 (in "expertise" SOCIAL MEDIA MARKETING)
+  - Occurrence count: 2 times.
+
+* IMAGE: /images/expertise_04.png
+  - Description: WEBSITE DESIGN illustration (Stickman editing webpage layout on monitor).
+  - Line references in `content.json`:
+    * Line 327 (in "heroCards" Card 05)
+    * Line 391 (in "expertise" WEBSITE DESIGN)
+  - Occurrence count: 2 times.
+
+* IMAGE: /images/expertise_05.png
+  - Description: DIGITAL MARKETING illustration (Stickman standing next to growth bar chart).
+  - Line references in `content.json`:
+    * Line 322 (in "heroCards" Card 04)
+    * Line 402 (in "expertise" DIGITAL MARKETING)
+  - Occurrence count: 2 times.
+
+* IMAGE: /images/expertise_06.png
+  - Description: VIDEO PRODUCTION illustration (Stickman behind camera with director clapper board).
+  - Line references in `content.json`:
+    * Line 413 (in "expertise" VIDEO PRODUCTION)
+  - Occurrence count: 1 time.
+
+--------------------------------------------------------------------------------
+4. PORTFOLIO & WORKS COVER IMAGES
+--------------------------------------------------------------------------------
+* Theatre Treats:
+  - Cover Image: `/works/theatre-treats/cover.jpeg` (Line 422 in `content.json`)
+  - Sub-items: Line 425 to 436 in `content.json`
+
+* Shipnexa:
+  - Cover Image: `/works/shipnexa/cover.jpeg` (Line 443 in `content.json`)
+  - Sub-items: Line 446 to 457 in `content.json`
+
+* Cross Road:
+  - Cover Image: `/works/cross-road/cover.jpeg` (Line 464 in `content.json`)
+  - Sub-items: Line 467 to 470 in `content.json`
+
+* Ferro Infracon:
+  - Cover Image: `/works/ferro-infracon/cover.jpeg` (Line 476 in `content.json`)
+  - Sub-items: Line 479 to 481 in `content.json`
+
+* Other Projects:
+  - Cover Image: `/works/other-projects/cover.jpeg` (Line 487 in `content.json`)
+  - Sub-items: Line 490 to 501 in `content.json`
+
+--------------------------------------------------------------------------------
+HOW TO UPDATE ANY IMAGE IN THE FUTURE:
+1. Locate the image file path under `/public` using this guide.
+2. Put your new image file in the same folder.
+3. Open `src/data/content.json` and locate the matching line number listed above.
+4. Replace the old file path string with your new image file name.
+5. Save the file and push the changes to Git.
+================================================================================
