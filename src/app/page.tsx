@@ -158,7 +158,7 @@ export default function Home() {
                 fill
                 priority
                 unoptimized
-                className="object-cover object-[78%_center] md:object-center"
+                className="object-cover object-[78%_20%] md:object-center"
                 sizes="100vw"
               />
             </motion.div>
