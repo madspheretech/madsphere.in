@@ -98,7 +98,7 @@ export default function AboutClient() {
                     <img 
                       src={principle.img} 
                       alt={principle.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-full object-contain p-2 bg-white transition-transform duration-700 group-hover:scale-110"
                     />
                   </Tilt3D>
                   <div className="text-center">

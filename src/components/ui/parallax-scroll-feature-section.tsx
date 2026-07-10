@@ -369,7 +369,7 @@ export const ParallaxScrollFeatureSection = ({
                     <img 
                       src={item.imageUrl} 
                       alt={item.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                      className="w-full h-full object-contain p-4 bg-white transition-transform duration-700 group-hover:scale-105" 
                       draggable={false}
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 bg-black/60 backdrop-blur-md rounded-lg border border-white/10">
