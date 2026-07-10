@@ -125,7 +125,7 @@ export default function RootLayout({
     >
       <head>
         {/* Explicit favicon links — avoids Next.js cache-busting query params that block Google */}
-        <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />

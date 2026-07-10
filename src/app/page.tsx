@@ -188,7 +188,7 @@ export default function Home() {
               <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-[#0B2E83] font-bold leading-[1.1] tracking-tight mb-3">
                 <TextReveal>{hero.title}</TextReveal>
               </h1>
-              <p className="text-xs md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold mb-6">
+              <p className="text-xs md:text-base text-[#0B2E83]/85 max-w-lg leading-relaxed font-sans font-semibold hidden md:block mb-6">
                 {hero.subtitle}
               </p>
               <motion.button

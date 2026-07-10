@@ -47,7 +47,7 @@
   ],
   "servicesHero": {
     "title": "Premium Services by the Best Creative Agency in Jodhpur & Mumbai.",
-    "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&fit=crop"
+    "img": "/images/services_hero.png"
   },
   "servicesList": [
     {
@@ -410,7 +410,7 @@
         "Brand Films",
         "Short-Form"
       ],
-      "img": "/images/expertise_06.svg",
+      "img": "/images/expertise_06.png",
       "accent": "#DC2626"
     }
   ],
