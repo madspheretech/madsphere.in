@@ -42,19 +42,9 @@ export default function ServicesClient() {
           </span>
         </div>
         
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 mb-12">
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50">
           <TextReveal>{servicesHero.title}</TextReveal>
         </h1>
-        
-        <Tilt3D className="w-full h-[30vh] md:h-[60vh] rounded-3xl overflow-hidden relative">
-          <motion.div style={{ y }} className="w-full h-[150%] absolute -top-1/4">
-            <img 
-              src={servicesHero.img} 
-              alt="Services Hero" 
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        </Tilt3D>
       </section>
 
       {/* Services List */}
