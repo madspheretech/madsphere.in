@@ -365,7 +365,7 @@ export const ParallaxScrollFeatureSection = ({
                   }}
                 >
                   {/* Left side: Image */}
-                  <div className="w-full md:w-[42%] h-36 md:h-full rounded-2xl overflow-hidden relative group bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
+                  <div className="w-full md:w-[42%] h-36 md:h-full rounded-2xl overflow-hidden relative group bg-white dark:bg-white flex-shrink-0">
                     <img 
                       src={item.imageUrl} 
                       alt={item.title} 

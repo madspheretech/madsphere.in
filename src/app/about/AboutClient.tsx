@@ -94,7 +94,7 @@ export default function AboutClient() {
                   onMouseEnter={() => setHoveredPrinciple(idx)}
                   className="flex flex-col gap-6"
                 >
-                  <Tilt3D className="w-full aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group">
+                  <Tilt3D className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white dark:bg-white cursor-pointer group">
                     <img 
                       src={principle.img} 
                       alt={principle.title} 

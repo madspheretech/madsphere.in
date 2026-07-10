@@ -507,25 +507,25 @@
       "step": "01",
       "title": "Discovery",
       "desc": "We figure out who you are, what's going on in your market, and what you're actually trying to achieve. No assumptions. Just listening.",
-      "img": "/process_doodle_01.png"
+      "img": "/images/old_process_01.png"
     },
     {
       "step": "02",
       "title": "Strategy",
       "desc": "Now we decide where you're headed. Positioning, messaging, the whole direction — mapped out so there's no guesswork later.",
-      "img": "/process_doodle_02.png"
+      "img": "/images/old_process_02.png"
     },
     {
       "step": "03",
       "title": "Create",
       "desc": "This is where it all becomes real. Designs get built, words get written, videos get shot — everything has a reason for being there.",
-      "img": "/process_doodle_03.png"
+      "img": "/images/old_process_03.png"
     },
     {
       "step": "04",
       "title": "Launch & Grow",
       "desc": "We put it live, see how it lands, and keep making it better. Good work isn't a one-time thing — it's a cycle.",
-      "img": "/process_doodle_04.png"
+      "img": "/images/old_process_04.png"
     }
   ],
   "testimonials": [

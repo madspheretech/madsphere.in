@@ -78,7 +78,7 @@ export default function FAQ() {
 
         {/* Right side VR image box */}
         <div className="w-full lg:w-[380px] flex flex-col shrink-0 gap-8">
-          <Tilt3D className="w-full rounded-2xl overflow-hidden aspect-[4/3] bg-zinc-200 dark:bg-zinc-800 relative">
+          <Tilt3D className="w-full rounded-2xl overflow-hidden aspect-[4/3] bg-white dark:bg-white relative">
             <img 
               src={faqContactImg} 
               alt="VR Developer Illustration" 
