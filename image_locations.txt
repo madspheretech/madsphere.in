@@ -22,9 +22,9 @@ Config file: `src/data/content.json`
   - Target file: `src/data/content.json` (Line 50, key: "servicesHero.img")
   - Occurrence count: 1 time.
 
-* IMAGE: /images/career_enquiry.png
-  - Description: Stickman interviewer at desk interviewing candidate stickman (Careers Banner).
-  - Target file: Handled directly in `src/app/careers/CareersClient.tsx`
+* IMAGE: /images/careers_doodle.png
+  - Description: Interview stickman doodle displayed in Careers page "Work vibe" banner.
+  - Target file: Handled directly in `src/app/careers/CareersClient.tsx` (Line 149)
   - Occurrence count: 1 time.
 
 --------------------------------------------------------------------------------
