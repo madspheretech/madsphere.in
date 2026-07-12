@@ -365,11 +365,11 @@ export const ParallaxScrollFeatureSection = ({
                   }}
                 >
                   {/* Left side: Image */}
-                  <div className="w-full md:w-[42%] h-36 md:h-full rounded-2xl overflow-hidden relative group bg-white dark:bg-white flex-shrink-0">
+                  <div className="w-full md:w-[42%] h-44 md:h-full rounded-2xl overflow-hidden relative group bg-white dark:bg-white flex-shrink-0">
                     <img 
                       src={item.imageUrl} 
                       alt={item.title} 
-                      className="w-full h-full object-contain p-4 bg-white transition-transform duration-700 group-hover:scale-105" 
+                      className="w-full h-full object-contain p-2 md:p-4 bg-white transition-transform duration-700 group-hover:scale-105" 
                       draggable={false}
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 bg-black/60 backdrop-blur-md rounded-lg border border-white/10">
@@ -452,11 +452,11 @@ export const ParallaxScrollFeatureSection = ({
             className="rounded-[32px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-6"
           >
             {/* Image */}
-            <div className="relative h-48 md:h-64 w-full rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+            <div className="relative h-48 md:h-64 w-full rounded-2xl overflow-hidden bg-white">
               <img
                 src={item.imageUrl}
                 alt={item.title}
-                className="object-cover w-full h-full"
+                className="object-contain p-2 md:p-4 w-full h-full bg-white"
                 draggable={false}
               />
               <div className="absolute top-3 left-3 px-2.5 py-0.5 bg-black/60 backdrop-blur-md rounded-lg border border-white/10">
@@ -540,12 +540,14 @@ export const ParallaxScrollFeatureSection = ({
                   }}
                 >
                   {item.imageUrl && (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      className="absolute inset-0 object-cover w-full h-full opacity-80"
-                      draggable={false}
-                    />
+                    <div className="absolute inset-x-0 top-0 h-[45%] md:h-[50%] bg-white overflow-hidden">
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        className="w-full h-full object-contain p-2 bg-white"
+                        draggable={false}
+                      />
+                    </div>
                   )}
                   {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
@@ -558,13 +560,15 @@ export const ParallaxScrollFeatureSection = ({
                   </div>
 
                   {/* Content Overlay at bottom */}
-                  <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col gap-2 text-left">
-                    <h3 className="font-extrabold text-white text-xl md:text-2xl font-sans tracking-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed line-clamp-3">
-                      {item.description}
-                    </p>
+                  <div className="absolute inset-x-0 bottom-0 h-[55%] md:h-[50%] p-5 sm:p-6 flex flex-col justify-between text-left bg-zinc-900">
+                    <div className="flex flex-col gap-1.5 sm:gap-2">
+                      <h3 className="font-extrabold text-white text-lg sm:text-xl md:text-2xl font-sans tracking-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs md:text-sm text-zinc-300 font-sans leading-relaxed line-clamp-3">
+                        {item.description}
+                      </p>
+                    </div>
                     
                     {/* Divider and Footer */}
                     <div className="pt-3 mt-1 border-t border-white/10 flex items-center justify-between text-[10px] text-white/60">
