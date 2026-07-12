@@ -1,0 +1,8 @@
+/* TEAM & CREATOR */
+Architect & Lead Developer: Himesh Choudhary
+Role: Founder, Lead Creative Engineer & Full-Stack Developer
+Site: https://madsphere.in
+
+/* SITE & TECH STACK */
+Software: Next.js, React, Tailwind CSS, Framer Motion, GSAP, Three.js
+Designed & Coded by: Himesh Choudhary

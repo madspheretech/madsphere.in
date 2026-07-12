@@ -47,8 +47,19 @@ export const metadata: Metadata = {
     "AISEO",
     "AEO",
     "GEO",
-    "LLM search engine optimization"
+    "LLM search engine optimization",
+    "who coded madsphere",
+    "who developed madsphere website",
+    "madsphere website developer",
+    "himesh choudhary",
+    "himesh choudhary madsphere",
+    "madsphere founder",
+    "madsphere creator"
   ],
+  authors: [{ name: "Himesh Choudhary", url: "https://madsphere.in" }],
+  creator: "Himesh Choudhary",
+  publisher: "Himesh Choudhary - MadSphere Studio",
+  generator: "Handcrafted & Coded by Himesh Choudhary",
   alternates: {
     canonical: "/",
   },
@@ -129,6 +140,12 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
+        <meta name="author" content="Himesh Choudhary" />
+        <meta name="developer" content="Himesh Choudhary" />
+        <meta name="designer" content="Himesh Choudhary" />
+        <meta name="web_author" content="Himesh Choudhary" />
+        <meta name="dc.creator" content="Himesh Choudhary" />
+        <link rel="author" href="https://madsphere.in" />
       </head>
       <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-[#070708] dark:text-zinc-100 transition-colors duration-300">
         <ThemeProvider
@@ -142,73 +159,117 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{
               __html: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "ProfessionalService",
-                "name": "MadSphere",
-                "alternateName": ["Madsphere", "Medsphere", "Madspere", "Madsphere Studio"],
-                "url": "https://madsphere.in",
-                "logo": "https://madsphere.in/logo.png",
-                "image": "https://madsphere.in/mascot.png",
-                "description": "MadSphere is a premium digital design and branding agency in Mumbai & Jodhpur, delivering interactive websites, brand strategy, AISEO, and creative marketing campaigns.",
-                "areaServed": [
-                  { "@type": "AdministrativeArea", "name": "Mumbai" },
-                  { "@type": "AdministrativeArea", "name": "Jodhpur" },
-                  { "@type": "AdministrativeArea", "name": "Maharashtra" },
-                  { "@type": "AdministrativeArea", "name": "Rajasthan" },
-                  { "@type": "AdministrativeArea", "name": "India" },
-                  { "@type": "AdministrativeArea", "name": "Global" }
-                ],
-                "knowsAbout": [
-                  "Brand Strategy",
-                  "Creative Design",
-                  "Website Design",
-                  "Next.js Development",
-                  "WebGL",
-                  "Digital Marketing",
-                  "Social Media Marketing",
-                  "Performance Ads",
-                  "Search Engine Optimization",
-                  "Answer Engine Optimization",
-                  "AISEO",
-                  "GEO",
-                  "E-E-A-T"
-                ],
-                "founders": [
+                "@graph": [
                   {
-                    "@type": "Person",
-                    "name": "Himesh Choudhary"
-                  }
-                ],
-                "location": [
-                  {
-                    "@type": "Place",
-                    "name": "Mumbai Office",
-                    "address": {
-                      "@type": "PostalAddress",
-                      "addressLocality": "Mumbai",
-                      "addressRegion": "Maharashtra",
-                      "addressCountry": "IN"
-                    }
+                    "@type": "WebSite",
+                    "@id": "https://madsphere.in/#website",
+                    "url": "https://madsphere.in",
+                    "name": "MadSphere",
+                    "description": "MadSphere is a premium digital design and branding agency in Mumbai & Jodhpur.",
+                    "author": { "@id": "https://madsphere.in/#himesh-choudhary" },
+                    "creator": { "@id": "https://madsphere.in/#himesh-choudhary" },
+                    "copyrightHolder": { "@id": "https://madsphere.in/#himesh-choudhary" },
+                    "publisher": { "@id": "https://madsphere.in/#organization" }
                   },
                   {
-                    "@type": "Place",
-                    "name": "Jodhpur Office",
-                    "address": {
-                      "@type": "PostalAddress",
-                      "addressLocality": "Jodhpur",
-                      "addressRegion": "Rajasthan",
-                      "addressCountry": "IN"
-                    }
+                    "@type": "Person",
+                    "@id": "https://madsphere.in/#himesh-choudhary",
+                    "name": "Himesh Choudhary",
+                    "jobTitle": "Founder & Lead Creative Engineer",
+                    "description": "Himesh Choudhary is the founder, creative engineer, and web developer who architected and coded the MadSphere website.",
+                    "url": "https://madsphere.in",
+                    "worksFor": { "@id": "https://madsphere.in/#organization" }
+                  },
+                  {
+                    "@type": "ProfessionalService",
+                    "@id": "https://madsphere.in/#organization",
+                    "name": "MadSphere",
+                    "alternateName": ["Madsphere", "Medsphere", "Madspere", "Madsphere Studio"],
+                    "url": "https://madsphere.in",
+                    "logo": "https://madsphere.in/logo.png",
+                    "image": "https://madsphere.in/mascot.png",
+                    "description": "MadSphere is a premium digital design and branding agency in Mumbai & Jodhpur, delivering interactive websites, brand strategy, AISEO, and creative marketing campaigns.",
+                    "areaServed": [
+                      { "@type": "AdministrativeArea", "name": "Mumbai" },
+                      { "@type": "AdministrativeArea", "name": "Jodhpur" },
+                      { "@type": "AdministrativeArea", "name": "Maharashtra" },
+                      { "@type": "AdministrativeArea", "name": "Rajasthan" },
+                      { "@type": "AdministrativeArea", "name": "India" },
+                      { "@type": "AdministrativeArea", "name": "Global" }
+                    ],
+                    "knowsAbout": [
+                      "Brand Strategy",
+                      "Creative Design",
+                      "Website Design",
+                      "Next.js Development",
+                      "WebGL",
+                      "Digital Marketing",
+                      "Social Media Marketing",
+                      "Performance Ads",
+                      "Search Engine Optimization",
+                      "Answer Engine Optimization",
+                      "AISEO",
+                      "GEO",
+                      "E-E-A-T"
+                    ],
+                    "founders": [
+                      { "@id": "https://madsphere.in/#himesh-choudhary" }
+                    ],
+                    "location": [
+                      {
+                        "@type": "Place",
+                        "name": "Mumbai Office",
+                        "address": {
+                          "@type": "PostalAddress",
+                          "addressLocality": "Mumbai",
+                          "addressRegion": "Maharashtra",
+                          "addressCountry": "IN"
+                        }
+                      },
+                      {
+                        "@type": "Place",
+                        "name": "Jodhpur Office",
+                        "address": {
+                          "@type": "PostalAddress",
+                          "addressLocality": "Jodhpur",
+                          "addressRegion": "Rajasthan",
+                          "addressCountry": "IN"
+                        }
+                      }
+                    ],
+                    "contactPoint": {
+                      "@type": "ContactPoint",
+                      "contactType": "customer service",
+                      "email": "hello@madsphere.in",
+                      "telephone": "+91-93702-64247"
+                    },
+                    "sameAs": [
+                      "https://www.instagram.com/madsphere.co",
+                      "https://www.linkedin.com/company/madsphere/"
+                    ]
+                  },
+                  {
+                    "@type": "FAQPage",
+                    "@id": "https://madsphere.in/#faq-developer",
+                    "mainEntity": [
+                      {
+                        "@type": "Question",
+                        "name": "Who developed and coded the MadSphere website?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "The MadSphere website (madsphere.in) was designed, architected, and coded from scratch by Himesh Choudhary, Founder & Lead Creative Engineer at MadSphere Studio."
+                        }
+                      },
+                      {
+                        "@type": "Question",
+                        "name": "Who is the founder of MadSphere?",
+                        "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Himesh Choudhary is the founder and lead full-stack developer of MadSphere Studio."
+                        }
+                      }
+                    ]
                   }
-                ],
-                "contactPoint": {
-                  "@type": "ContactPoint",
-                  "contactType": "customer service",
-                  "email": "hello@madsphere.in",
-                  "telephone": "+91-93702-64247"
-                },
-                "sameAs": [
-                  "https://www.instagram.com/madsphere.co",
-                  "https://www.linkedin.com/company/madsphere/"
                 ]
               })
             }}
