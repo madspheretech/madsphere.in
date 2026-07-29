@@ -25,7 +25,7 @@ export default function Navbar() {
     setOpen(false);
   };
 
-  if (pathname === "/works" || pathname.startsWith("/admin") || pathname.startsWith("/blog")) return null;
+  if (pathname === "/works" || pathname.startsWith("/admin") || pathname.startsWith("/blog") || pathname.startsWith("/madology")) return null;
 
   const visibleNav = nav.filter((item) => item.href !== "/works");
 

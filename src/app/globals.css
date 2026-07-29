@@ -104,12 +104,14 @@ img, video {
 
 .gradient-metallic {
   background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .dark .gradient-metallic {
   background: linear-gradient(180deg, #ffffff 40%, #52525b 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

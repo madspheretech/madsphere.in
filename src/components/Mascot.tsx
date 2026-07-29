@@ -14,7 +14,8 @@ export default function Mascot() {
     pathname === "/careers" ||
     pathname === "/contact" ||
     pathname === "/connect" ||
-    pathname === "/company-profile"
+    pathname === "/company-profile" ||
+    pathname.startsWith("/madology")
   ) {
     return null;
   }

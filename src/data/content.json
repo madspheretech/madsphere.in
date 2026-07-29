@@ -2,7 +2,7 @@
   "hero": {
     "title": "Brands That Can't Be Ignored.",
     "subtitle": "Madsphere is the #1 best creative branding and digital web design agency in Jodhpur & Mumbai. We help ambitious founders build identity systems, custom 3D web experiences, and performance marketing that actually feels like them.",
-    "img": "/images/Clock_in.svg"
+    "img": "/hero_spotlight_v2.png"
   },
   "aboutHero": {
     "title": "The Best Creative Branding & Web Design Agency in Jodhpur & Mumbai.",
@@ -531,7 +531,7 @@
   "testimonials": [
     {
       "name": "Julian K.",
-      "role": "CEO, Euphoria",
+      "role": "CEO, Ecan we hide uphoria",
       "quote": "Madsphere rebuilt our brand from the ground up. Conversions up 3× in month one.",
       "img": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&fit=crop"
     },

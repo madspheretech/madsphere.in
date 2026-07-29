@@ -1,6 +1,6 @@
 /* TEAM & CREATOR */
 Architect & Lead Developer: Himesh Choudhary
-Role: Founder, Lead Creative Engineer & Full-Stack Developer
+Role:  Lead Creative Engineer & Full-Stack Developer
 Site: https://madsphere.in
 
 /* SITE & TECH STACK */
