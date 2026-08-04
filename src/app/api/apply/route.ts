@@ -7,14 +7,15 @@ export async function POST(req: NextRequest) {
 
     const name       = formData.get("name")?.toString() ?? "";
     const email      = formData.get("email")?.toString() ?? "";
+    const phone      = formData.get("phone")?.toString() ?? "";
     const role       = formData.get("role")?.toString() ?? "";
     const portfolio  = formData.get("portfolio")?.toString() ?? "";
     const message    = formData.get("message")?.toString() ?? "";
     const cvFile     = formData.get("cv") as File | null;
 
     // Basic validation
-    if (!name || !email || !message) {
-      return NextResponse.json({ error: "Name, email and message are required." }, { status: 400 });
+    if (!name || !email || !phone || !message) {
+      return NextResponse.json({ error: "Name, email, phone number, and message are required." }, { status: 400 });
     }
 
     // Build attachments array if CV was uploaded
@@ -58,6 +59,10 @@ export async function POST(req: NextRequest) {
             <tr>
               <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #888;">Email</td>
               <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 15px; color: #0047FF;">${email}</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #888;">Phone</td>
+              <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 15px; color: #111; font-weight: 600;">${phone || "—"}</td>
             </tr>
             <tr>
               <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #888;">Role</td>

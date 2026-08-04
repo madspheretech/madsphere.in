@@ -20,7 +20,7 @@ export default function ApplyModal({ role, onClose }: ApplyModalProps) {
     setMounted(true);
   }, []);
 
-  const [form, setForm] = useState({ name: "", email: "", portfolio: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", portfolio: "", message: "" });
   const [cvFile, setCvFile] = useState<File | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -38,7 +38,7 @@ export default function ApplyModal({ role, onClose }: ApplyModalProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    if (!form.name || !form.email || !form.phone || !form.message) return;
 
     setStatus("loading");
     setErrorMsg("");
@@ -46,6 +46,7 @@ export default function ApplyModal({ role, onClose }: ApplyModalProps) {
     const fd = new FormData();
     fd.append("name",      form.name);
     fd.append("email",     form.email);
+    fd.append("phone",     form.phone);
     fd.append("role",      role);
     fd.append("portfolio", form.portfolio);
     fd.append("message",   form.message);
@@ -179,6 +180,19 @@ export default function ApplyModal({ role, onClose }: ApplyModalProps) {
                   placeholder="Write your full name"
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                  className={inputClass}
+                />
+              </div>
+
+              {/* ── Mobile Number ─── */}
+              <div className={rowClass}>
+                <span className={labelClass}>Phone</span>
+                <input
+                  required
+                  type="tel"
+                  placeholder="Enter your phone number (e.g. +91 98765 43210)"
+                  value={form.phone}
+                  onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
                   className={inputClass}
                 />
               </div>
