@@ -32,7 +32,6 @@ export const metadata: Metadata = {
 };
 
 export default function WorksPage() {
-  redirect("/");
   return <WorksClient />;
 }
 

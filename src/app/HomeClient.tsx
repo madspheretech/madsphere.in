@@ -24,6 +24,7 @@ import { stagger } from "@/lib/motion";
 import { heroCards, socials, process, clients, hero, blogPosts } from "@/data/site";
 import SectionTag from "@/components/SectionTag";
 import { ParallaxScrollFeatureSection } from "@/components/ui/parallax-scroll-feature-section";
+import WorksSection from "@/components/WorksSection";
 import dynamic from "next/dynamic";
 const HeroCanvas = dynamic(() => import("@/components/HeroCanvas"), { ssr: false });
 
@@ -564,6 +565,8 @@ export default function HomeClient() {
       <section id="services" className="relative z-10">
         <ExpertiseScroll />
       </section>
+
+      <WorksSection />
 
       <div className="process-section-wrapper w-full relative z-10">
         <ParallaxScrollFeatureSection steps={process} />

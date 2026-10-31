@@ -48,4 +48,8 @@ COPY_PASTE_REPORT.md
 DOCUMENTATION.md
 MANUAL.md
 domain_setup_instructions.txt
+how_to_trigger_skills.txt
+skills_guide.txt
+*.txt
 /scratch/
+!.env.example
