@@ -564,7 +564,7 @@ export default function GlassFolder({
 
   const [files, setFiles] = React.useState<FolderFile[]>(initialFiles)
   // ids survive re-renders so a newly added file is the only one that animates in
-  const ids = React.useRef<number[]>(initialFiles.map((_, i) => i))
+  const [ids, setIds] = React.useState<number[]>(() => initialFiles.map((_, i) => i))
   const nextId = React.useRef(initialFiles.length)
   const [dropped, setDropped] = React.useState<number | null>(null)
   const [bump, setBump] = React.useState(0)
@@ -682,7 +682,7 @@ export default function GlassFolder({
     const file: FolderFile = made || { name: "Untitled " + (files.length + 1), meta: "Just now" }
     const next = [...files, file]
     const id = nextId.current++
-    ids.current = [...ids.current, id]
+    setIds((prev) => [...prev, id])
     setFiles(next)
     setDropped(id)
     setBump((b) => b + 1)
@@ -782,7 +782,7 @@ export default function GlassFolder({
           {/* the contents: after the glass in tab order, beneath it on screen */}
           <div ref={filesRef} className="gf-files" role="list" aria-label={label + " contents"}>
             {visible.map((file, v) => {
-              const id = ids.current[start + v]
+              const id = ids[start + v] ?? (start + v)
               const slot = fanSlot(v, visible.length)
               const jitter = rng(hashString(file.name) + id)
               const picture = !!(file.art || file.image)

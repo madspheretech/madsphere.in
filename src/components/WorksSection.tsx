@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, X, ExternalLink, Eye } from "lucide-react";
+import { ArrowRight, X, ChevronLeft, ChevronRight, Layers, Sparkles } from "lucide-react";
 import GlassFolder, { FolderFile, ArtPreset } from "@/components/ui/glass-folder-cards";
-import { works, worksHero } from "@/data/site";
+import { works } from "@/data/site";
 import SectionTag from "@/components/SectionTag";
 import { TextReveal } from "@/components/Animations";
 
@@ -13,97 +13,88 @@ interface WorksSectionProps {
   className?: string;
 }
 
+interface ProjectData {
+  id: string;
+  title: string;
+  tags: string;
+  img: string;
+  categories: string[];
+  items: { title: string; img: string }[];
+}
+
 export default function WorksSection({
   showTitle = true,
   className = "",
 }: WorksSectionProps) {
-  const [activePreview, setActivePreview] = useState<{
-    title: string;
-    img: string;
-    category?: string;
+  // State for full Project Gallery (when clicking "View All Assets")
+  const [activeGallery, setActiveGallery] = useState<ProjectData | null>(null);
+
+  // State for single Image Inspection Lightbox
+  const [activeLightbox, setActiveLightbox] = useState<{
+    projectTitle: string;
+    items: { title: string; img: string }[];
+    currentIndex: number;
   } | null>(null);
 
-  // Map MadSphere projects into glass folder configurations
-  const folderConfigs: {
-    label: string;
-    meta?: string;
-    art: ArtPreset;
-    tone?: "light" | "dark";
-    seed: number;
-    files: FolderFile[];
-  }[] = [
-    {
-      label: "Theatre Treats",
-      meta: "12 Assets · Branding & Web",
-      art: "aurora",
-      tone: "light",
-      seed: 5,
-      files: [
-        { name: "Brand Identity", meta: "Logo & Styleguide", art: "aurora", image: "/works/theatre-treats/logo.jpeg" },
-        { name: "Packaging 01", meta: "Artisan Box Design", art: "ember", image: "/works/theatre-treats/product-design-1.jpeg" },
-        { name: "Packaging 02", meta: "Snack Pouch System", art: "dusk", image: "/works/theatre-treats/product-design-2.jpeg" },
-        { name: "Web Interface", meta: "Next.js Experience", art: "glacier", image: "/works/theatre-treats/website-page-1.jpeg" },
-      ],
-    },
-    {
-      label: "Shipnexa",
-      meta: "11 Assets · Logistics Identity",
-      art: "ember",
-      tone: "dark",
-      seed: 9,
-      files: [
-        { name: "Core Mark", meta: "Vector Geometry", art: "ember", image: "/works/shipnexa/logo.jpeg" },
-        { name: "Stationery", meta: "Double-sided Cards", art: "aurora", image: "/works/shipnexa/visiting-card-front.jpeg" },
-        { name: "Brand Book 01", meta: "Color & Typography", art: "dusk", image: "/works/shipnexa/guidelines-1.jpeg" },
-        { name: "Grid System", meta: "Design Architecture", art: "glacier", image: "/works/shipnexa/guidelines-4.jpeg" },
-      ],
-    },
-    {
-      label: "Cross Road",
-      meta: "Menu & Hospitality Brand",
-      art: "dusk",
-      tone: "light",
-      seed: 14,
-      files: [
-        { name: "Restaurant Mark", meta: "Bespoke Logotype", art: "dusk", image: "/works/cross-road/logo.jpeg" },
-        { name: "Cocktail Menu", meta: "Editorial Layout", art: "ember", image: "/works/cross-road/menu-design-1.jpeg" },
-        { name: "Dinner Menu", meta: "Print Finish & Paper", art: "verdant", image: "/works/cross-road/menu-design-2.jpeg" },
-      ],
-    },
-    {
-      label: "Ferro Infracon",
-      meta: "Industrial Digital Identity",
-      art: "verdant",
-      tone: "dark",
-      seed: 21,
-      files: [
-        { name: "Brand Launch", meta: "Key Visual 01", art: "verdant", image: "/works/ferro-infracon/post-1.jpeg" },
-        { name: "Corporate Comms", meta: "Key Visual 02", art: "aurora", image: "/works/ferro-infracon/post-2.jpeg" },
-      ],
-    },
-    {
-      label: "Digital Archives",
-      meta: "12 Projects · 2024–2026",
-      art: "glacier",
-      tone: "dark",
-      seed: 33,
-      files: [
-        { name: "E-Commerce App", meta: "High-speed UI", art: "glacier", image: "/works/other-projects/website-1.jpeg" },
-        { name: "FinTech Portal", meta: "Dashboard System", art: "aurora", image: "/works/other-projects/website-2.jpeg" },
-        { name: "Motion Posters", meta: "Social Campaign", art: "ember", image: "/works/other-projects/sm-1.jpeg" },
-        { name: "Packaging Kit", meta: "Luxury Retail", art: "dusk", image: "/works/other-projects/pd-1.jpeg" },
-      ],
-    },
-  ];
+  // Keyboard navigation for lightbox
+  useEffect(() => {
+    if (!activeLightbox) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveLightbox(null);
+      } else if (e.key === "ArrowRight") {
+        setActiveLightbox((prev) => {
+          if (!prev) return null;
+          return {
+            ...prev,
+            currentIndex: (prev.currentIndex + 1) % prev.items.length,
+          };
+        });
+      } else if (e.key === "ArrowLeft") {
+        setActiveLightbox((prev) => {
+          if (!prev) return null;
+          return {
+            ...prev,
+            currentIndex: (prev.currentIndex - 1 + prev.items.length) % prev.items.length,
+          };
+        });
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeLightbox]);
 
-  const handleSelectFile = (file: FolderFile, folderLabel: string) => {
-    if (file.image) {
-      setActivePreview({
-        title: `${folderLabel} — ${file.name}`,
-        img: file.image,
-        category: file.meta,
-      });
-    }
+  // Art presets mapped to project index
+  const artPresets: ArtPreset[] = ["aurora", "ember", "dusk", "verdant", "glacier"];
+  const tones: ("light" | "dark")[] = ["light", "dark", "light", "dark", "dark"];
+
+  // Prepare folder items from site data
+  const projectFolders = (works as ProjectData[]).map((proj, idx) => {
+    // Generate folder files from project items
+    const files: FolderFile[] = proj.items.map((item, itemIdx) => ({
+      name: item.title,
+      meta: proj.categories[itemIdx % proj.categories.length] || "Design Asset",
+      art: artPresets[(idx + itemIdx) % artPresets.length],
+      image: item.img,
+    }));
+
+    return {
+      project: proj,
+      label: proj.title,
+      meta: `${proj.items.length} Assets · ${proj.categories.join(" & ")}`,
+      art: artPresets[idx % artPresets.length],
+      tone: tones[idx % tones.length],
+      seed: (idx + 1) * 7,
+      files,
+    };
+  });
+
+  const handleOpenSingleAsset = (proj: ProjectData, itemIndex: number) => {
+    setActiveLightbox({
+      projectTitle: proj.title,
+      items: proj.items,
+      currentIndex: itemIndex,
+    });
   };
 
   return (
@@ -126,7 +117,7 @@ export default function WorksSection({
               <TextReveal>Tactile Objects. Real Artifacts.</TextReveal>
             </h2>
             <p className="text-sm md:text-base text-zinc-500 dark:text-zinc-400 max-w-xl leading-relaxed font-sans">
-              Interact with our studio archive. Hover to lean each smoked glass folder, click to fan out the designs, and tap any artifact for high-res inspection.
+              Interact with our studio archive. Hover to lean each smoked glass folder, click to fan out the designs, and tap <strong>··· → View All Assets</strong> to browse the complete project collection.
             </p>
           </div>
 
@@ -146,7 +137,7 @@ export default function WorksSection({
 
       {/* Glass Folder Cards Grid */}
       <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-12 gap-y-16 items-end justify-items-center py-6">
-        {folderConfigs.map((folder, idx) => (
+        {projectFolders.map((folder, idx) => (
           <div key={folder.label} className="relative flex flex-col items-center">
             <GlassFolder
               label={folder.label}
@@ -158,64 +149,137 @@ export default function WorksSection({
               labelPlacement={idx % 2 === 0 ? "bottom-left" : "top-left"}
               appearDelay={idx * 80}
               files={folder.files}
-              onFileSelect={(file) => handleSelectFile(file, folder.label)}
+              onFileSelect={(file, fileIdx) => {
+                handleOpenSingleAsset(folder.project, fileIdx % folder.project.items.length);
+              }}
               menu={[
                 {
-                  label: "View All Assets",
+                  label: `View All ${folder.project.items.length} Assets`,
                   onSelect: () => {
-                    const firstImg = folder.files.find((f) => f.image);
-                    if (firstImg) handleSelectFile(firstImg, folder.label);
+                    setActiveGallery(folder.project);
                   },
                 },
                 {
-                  label: "Project Details",
+                  label: "Explore Project Gallery",
                   onSelect: () => {
-                    const firstImg = folder.files.find((f) => f.image);
-                    if (firstImg) handleSelectFile(firstImg, folder.label);
+                    setActiveGallery(folder.project);
                   },
                 },
               ]}
             />
+
+            {/* Quick Button under folder to open all assets */}
+            <button
+              onClick={() => setActiveGallery(folder.project)}
+              className="mt-6 flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-[#0047FF] dark:text-zinc-400 dark:hover:text-blue-400 transition-colors cursor-pointer group"
+            >
+              <Layers className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
+              <span>Browse all {folder.project.items.length} assets →</span>
+            </button>
           </div>
         ))}
       </div>
 
       <div className="mt-14 text-center">
         <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-400 dark:text-zinc-500 uppercase">
-          Hover to lean · Click folder to open & fan · Tap any sheet to preview
+          Hover to lean · Click folder to fan · Click ··· or &quot;Browse all assets&quot; for full project gallery
         </p>
       </div>
 
-      {/* High-Resolution Inspection Lightbox Modal */}
-      {activePreview && (
+      {/* FULL PROJECT ASSETS GALLERY MODAL */}
+      {activeGallery && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 backdrop-blur-2xl p-4 sm:p-8"
-          onClick={() => setActivePreview(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-2xl p-4 sm:p-8 overflow-y-auto"
+          onClick={() => setActiveGallery(null)}
           style={{ animation: "worksFadeIn 0.25s ease-out forwards" }}
         >
-          <style>{`
-            @keyframes worksFadeIn {
-              from { opacity: 0; }
-              to { opacity: 1; }
-            }
-            @keyframes worksPop {
-              from { transform: scale(0.95); opacity: 0; }
-              to { transform: scale(1); opacity: 1; }
-            }
-          `}</style>
+          <div
+            className="relative w-full max-w-6xl max-h-[90vh] bg-white dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Gallery Modal Header */}
+            <div className="flex items-center justify-between px-6 sm:px-10 py-6 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/70 backdrop-blur-md sticky top-0 z-20">
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center gap-3">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                    {activeGallery.title}
+                  </h3>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase font-semibold bg-[#0047FF]/10 text-[#0047FF] border border-[#0047FF]/20">
+                    {activeGallery.items.length} Assets
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                  {activeGallery.tags}
+                </p>
+              </div>
 
+              <button
+                onClick={() => setActiveGallery(null)}
+                className="w-10 h-10 rounded-full bg-zinc-200/70 hover:bg-zinc-300 dark:bg-zinc-800/80 dark:hover:bg-zinc-700 text-zinc-800 dark:text-white flex items-center justify-center transition-all cursor-pointer"
+                aria-label="Close Gallery"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Gallery Grid showing ALL project assets */}
+            <div className="p-6 sm:p-10 overflow-y-auto max-h-[calc(90vh-100px)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {activeGallery.items.map((item, idx) => (
+                  <div
+                    key={item.title + idx}
+                    onClick={() => handleOpenSingleAsset(activeGallery, idx)}
+                    className="group relative rounded-2xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 flex items-center justify-center">
+                      <img
+                        src={item.img}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span className="text-white text-xs font-semibold flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-blue-400" /> Click to expand
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 flex items-center justify-between bg-white dark:bg-zinc-900 border-t border-zinc-100 dark:border-zinc-800/80">
+                      <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-[#0047FF] transition-colors truncate">
+                        {item.title}
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-400 shrink-0 ml-2">
+                        #{String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SINGLE ASSET FULL-SCREEN LIGHTBOX INSPECTOR */}
+      {activeLightbox && (
+        <div
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/95 backdrop-blur-2xl p-4 sm:p-8"
+          onClick={() => setActiveLightbox(null)}
+          style={{ animation: "worksFadeIn 0.25s ease-out forwards" }}
+        >
+          {/* Header */}
           <div className="absolute top-6 inset-x-6 sm:inset-x-12 flex items-center justify-between text-white z-50">
             <div>
               <span className="text-[10px] uppercase font-mono tracking-widest text-zinc-400 block">
-                {activePreview.category || "Design Artifact"}
+                {activeLightbox.projectTitle} · Asset {activeLightbox.currentIndex + 1} of {activeLightbox.items.length}
               </span>
               <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
-                {activePreview.title}
+                {activeLightbox.items[activeLightbox.currentIndex]?.title}
               </h3>
             </div>
 
             <button
-              onClick={() => setActivePreview(null)}
+              onClick={() => setActiveLightbox(null)}
               className="p-3 bg-zinc-900/80 hover:bg-zinc-800 text-white rounded-full border border-zinc-700/80 cursor-pointer transition-all hover:scale-105 active:scale-95 flex items-center justify-center"
               aria-label="Close Preview"
             >
@@ -223,16 +287,65 @@ export default function WorksSection({
             </button>
           </div>
 
+          {/* Previous Arrow */}
+          {activeLightbox.items.length > 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveLightbox((prev) => {
+                  if (!prev) return null;
+                  return {
+                    ...prev,
+                    currentIndex: (prev.currentIndex - 1 + prev.items.length) % prev.items.length,
+                  };
+                });
+              }}
+              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-zinc-900/70 hover:bg-zinc-800 text-white border border-zinc-700/60 flex items-center justify-center transition-all hover:scale-110 cursor-pointer"
+              aria-label="Previous asset"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+          )}
+
+          {/* Next Arrow */}
+          {activeLightbox.items.length > 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveLightbox((prev) => {
+                  if (!prev) return null;
+                  return {
+                    ...prev,
+                    currentIndex: (prev.currentIndex + 1) % prev.items.length,
+                  };
+                });
+              }}
+              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-zinc-900/70 hover:bg-zinc-800 text-white border border-zinc-700/60 flex items-center justify-center transition-all hover:scale-110 cursor-pointer"
+              aria-label="Next asset"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          )}
+
+          {/* Image Frame */}
           <div
-            className="relative max-w-[92vw] max-h-[82vh] rounded-2xl overflow-hidden shadow-2xl border border-zinc-800 bg-zinc-950 flex items-center justify-center p-2"
+            className="relative max-w-[92vw] max-h-[80vh] rounded-2xl overflow-hidden shadow-2xl border border-zinc-800 bg-zinc-950 flex items-center justify-center p-2"
             onClick={(e) => e.stopPropagation()}
             style={{ animation: "worksPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards" }}
           >
             <img
-              src={activePreview.img}
-              alt={activePreview.title}
-              className="max-w-full max-h-[78vh] object-contain rounded-xl"
+              key={activeLightbox.items[activeLightbox.currentIndex]?.img}
+              src={activeLightbox.items[activeLightbox.currentIndex]?.img}
+              alt={activeLightbox.items[activeLightbox.currentIndex]?.title}
+              className="max-w-full max-h-[76vh] object-contain rounded-xl"
             />
+          </div>
+
+          {/* Bottom Controls / Keyboard Hint */}
+          <div className="absolute bottom-6 inset-x-0 flex items-center justify-center gap-4 text-xs font-mono text-zinc-400">
+            <span>Use ← → Arrow keys to navigate</span>
+            <span>·</span>
+            <span>ESC to close</span>
           </div>
         </div>
       )}
