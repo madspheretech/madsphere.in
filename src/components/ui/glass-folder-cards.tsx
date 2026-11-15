@@ -790,7 +790,19 @@ export default function GlassFolder({
                 <>
                   {picture ? (
                     file.image ? (
-                      <img className="gf-sheet-art" src={file.image} alt="" width={SHEET_W} height={SHEET_H} draggable={false} />
+                      /\.(mp4|mov|webm)$/i.test(file.image) ? (
+                        <video
+                          className="gf-sheet-art"
+                          src={file.image}
+                          muted
+                          playsInline
+                          autoPlay
+                          loop
+                          style={{ objectFit: "cover", width: SHEET_W, height: SHEET_H }}
+                        />
+                      ) : (
+                        <img className="gf-sheet-art" src={file.image} alt="" width={SHEET_W} height={SHEET_H} draggable={false} />
+                      )
                     ) : (
                       <ArtCanvas
                         className="gf-sheet-art"

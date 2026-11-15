@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import WorksClient from "./WorksClient";
 
 export const metadata: Metadata = {
-  title: "Our Works | Interactive 3D Portfolio | MadSphere",
-  description: "Explore the MadSphere interactive WebGL 3D design portfolio. Browse our case studies, custom Next.js websites, and branding projects by the best creative studio in Jodhpur & Mumbai.",
+  title: "Our Works | Interactive Creative Portfolio | MadSphere",
+  description: "Explore the MadSphere interactive portfolio and creative archive. Browse client case studies, brand identity systems, video campaigns, and custom Next.js web experiences by the best creative studio in Jodhpur & Mumbai.",
   keywords: [
     "best agency in jodhpur",
     "best agency in mumbai",
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     "medsphere",
     "madspere",
     "creative design showcase jodhpur",
-    "3d web development mumbai"
+    "interactive web development mumbai"
   ],
   alternates: {
     canonical: "/works",
   },
   openGraph: {
-    title: "Our Works | Interactive 3D Portfolio | MadSphere",
-    description: "Explore the MadSphere interactive WebGL 3D design portfolio. Browse our case studies, custom Next.js websites, and branding projects by the best creative studio in Jodhpur & Mumbai.",
+    title: "Our Works | Interactive Creative Portfolio | MadSphere",
+    description: "Explore the MadSphere interactive portfolio and creative archive. Browse client case studies, brand identity systems, video campaigns, and custom Next.js web experiences by the best creative studio in Jodhpur & Mumbai.",
     url: "https://madsphere.in/works",
     type: "website",
   },

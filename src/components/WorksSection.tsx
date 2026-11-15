@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, X, ChevronLeft, ChevronRight, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, X, ChevronLeft, ChevronRight, Layers, Sparkles, Play } from "lucide-react";
 import GlassFolder, { FolderFile, ArtPreset } from "@/components/ui/glass-folder-cards";
 import { works } from "@/data/site";
 import SectionTag from "@/components/SectionTag";
@@ -36,33 +36,51 @@ export default function WorksSection({
     currentIndex: number;
   } | null>(null);
 
-  // Keyboard navigation for lightbox
+  // Keyboard navigation for lightbox & gallery
   useEffect(() => {
-    if (!activeLightbox) return;
+    if (!activeLightbox && !activeGallery) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setActiveLightbox(null);
-      } else if (e.key === "ArrowRight") {
-        setActiveLightbox((prev) => {
-          if (!prev) return null;
-          return {
-            ...prev,
-            currentIndex: (prev.currentIndex + 1) % prev.items.length,
-          };
-        });
-      } else if (e.key === "ArrowLeft") {
-        setActiveLightbox((prev) => {
-          if (!prev) return null;
-          return {
-            ...prev,
-            currentIndex: (prev.currentIndex - 1 + prev.items.length) % prev.items.length,
-          };
-        });
+        if (activeLightbox) {
+          setActiveLightbox(null);
+        } else if (activeGallery) {
+          setActiveGallery(null);
+        }
+      } else if (activeLightbox) {
+        if (e.key === "ArrowRight") {
+          setActiveLightbox((prev) => {
+            if (!prev) return null;
+            return {
+              ...prev,
+              currentIndex: (prev.currentIndex + 1) % prev.items.length,
+            };
+          });
+        } else if (e.key === "ArrowLeft") {
+          setActiveLightbox((prev) => {
+            if (!prev) return null;
+            return {
+              ...prev,
+              currentIndex: (prev.currentIndex - 1 + prev.items.length) % prev.items.length,
+            };
+          });
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeLightbox]);
+  }, [activeLightbox, activeGallery]);
+
+  // Lock body scroll only when modal is active, reliably restore when closed
+  useEffect(() => {
+    if (activeLightbox || activeGallery) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [activeLightbox, activeGallery]);
 
   // Art presets mapped to project index
   const artPresets: ArtPreset[] = ["aurora", "ember", "dusk", "verdant", "glacier"];
@@ -150,7 +168,8 @@ export default function WorksSection({
               appearDelay={idx * 80}
               files={folder.files}
               onFileSelect={(file, fileIdx) => {
-                handleOpenSingleAsset(folder.project, fileIdx % folder.project.items.length);
+                const matchIdx = folder.project.items.findIndex((it) => it.title === file.name);
+                handleOpenSingleAsset(folder.project, matchIdx !== -1 ? matchIdx : fileIdx % folder.project.items.length);
               }}
               menu={[
                 {
@@ -189,6 +208,7 @@ export default function WorksSection({
       {/* FULL PROJECT ASSETS GALLERY MODAL */}
       {activeGallery && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-2xl p-4 sm:p-8 overflow-y-auto"
           onClick={() => setActiveGallery(null)}
           style={{ animation: "worksFadeIn 0.25s ease-out forwards" }}
@@ -232,13 +252,29 @@ export default function WorksSection({
                     className="group relative rounded-2xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 flex items-center justify-center">
-                      <img
-                        src={item.img}
-                        alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      {/\.(mp4|mov|webm)$/i.test(item.img) ? (
+                        <div className="relative w-full h-full">
+                          <video
+                            src={item.img}
+                            muted
+                            playsInline
+                            autoPlay
+                            loop
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
+                          />
+                          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white font-semibold flex items-center gap-1.5 shadow-lg">
+                            <Play className="w-2.5 h-2.5 fill-white text-white" /> VIDEO
+                          </div>
+                        </div>
+                      ) : (
+                        <img
+                          src={item.img}
+                          alt={item.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 z-10">
                         <span className="text-white text-xs font-semibold flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5 text-blue-400" /> Click to expand
                         </span>
@@ -263,6 +299,7 @@ export default function WorksSection({
       {/* SINGLE ASSET FULL-SCREEN LIGHTBOX INSPECTOR */}
       {activeLightbox && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/95 backdrop-blur-2xl p-4 sm:p-8"
           onClick={() => setActiveLightbox(null)}
           style={{ animation: "worksFadeIn 0.25s ease-out forwards" }}
@@ -327,18 +364,29 @@ export default function WorksSection({
             </button>
           )}
 
-          {/* Image Frame */}
+          {/* Image / Video Frame */}
           <div
             className="relative max-w-[92vw] max-h-[80vh] rounded-2xl overflow-hidden shadow-2xl border border-zinc-800 bg-zinc-950 flex items-center justify-center p-2"
             onClick={(e) => e.stopPropagation()}
             style={{ animation: "worksPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards" }}
           >
-            <img
-              key={activeLightbox.items[activeLightbox.currentIndex]?.img}
-              src={activeLightbox.items[activeLightbox.currentIndex]?.img}
-              alt={activeLightbox.items[activeLightbox.currentIndex]?.title}
-              className="max-w-full max-h-[76vh] object-contain rounded-xl"
-            />
+            {/\.(mp4|mov|webm)$/i.test(activeLightbox.items[activeLightbox.currentIndex]?.img || "") ? (
+              <video
+                key={activeLightbox.items[activeLightbox.currentIndex]?.img}
+                src={activeLightbox.items[activeLightbox.currentIndex]?.img}
+                controls
+                playsInline
+                autoPlay
+                className="max-w-full max-h-[76vh] object-contain rounded-xl shadow-2xl"
+              />
+            ) : (
+              <img
+                key={activeLightbox.items[activeLightbox.currentIndex]?.img}
+                src={activeLightbox.items[activeLightbox.currentIndex]?.img}
+                alt={activeLightbox.items[activeLightbox.currentIndex]?.title}
+                className="max-w-full max-h-[76vh] object-contain rounded-xl"
+              />
+            )}
           </div>
 
           {/* Bottom Controls / Keyboard Hint */}

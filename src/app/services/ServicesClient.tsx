@@ -1,20 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { TextReveal, Tilt3D, WordsSlideFromRight } from "@/components/Animations";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { TextReveal, WordsSlideFromRight } from "@/components/Animations";
 import { servicesHero, servicesList, aboutValues } from "@/data/site";
 import FAQ from "@/components/FAQ";
 
-// Replaced by data/site
-
 export default function ServicesClient() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const { scrollYProgress } = useScroll({ target: mounted ? containerRef : undefined, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  
   const [openService, setOpenService] = useState<string>("Brand Strategy");
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
 
@@ -31,7 +23,7 @@ export default function ServicesClient() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-50 dark:bg-[#070708] pt-32 pb-8 md:pb-20 overflow-hidden" ref={containerRef}>
+    <main className="min-h-screen bg-zinc-50 dark:bg-[#070708] pt-32 pb-8 md:pb-20 overflow-hidden">
       
       {/* Hero */}
       <section className="px-6 md:px-16 max-w-[1400px] mx-auto text-center mb-16 relative z-10">

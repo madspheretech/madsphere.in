@@ -24,12 +24,19 @@
   --foreground: #f4f4f6;
 }
 
-html, body {
+html {
   margin: 0 !important;
   padding: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
-  overflow-x: hidden;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip;
 }
 
 body {

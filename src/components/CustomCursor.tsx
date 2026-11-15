@@ -29,7 +29,7 @@ export default function CustomCursor() {
       cursorY.set(e.clientY - 16);
       dotX.set(e.clientX - 3);
       dotY.set(e.clientY - 3);
-      if (!visible) setVisible(true);
+      setVisible((prev) => (prev ? prev : true));
     };
 
     const handleMouseLeave = () => setVisible(false);
@@ -69,7 +69,7 @@ export default function CustomCursor() {
       window.removeEventListener("mouseup", onMouseUp);
       observer.disconnect();
     };
-  }, [visible]);
+  }, [cursorX, cursorY, dotX, dotY]);
 
   if (!visible) return null;
 

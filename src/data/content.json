@@ -500,6 +500,44 @@
         { "title": "Product Design 05", "img": "/works/other-projects/pd-5.jpeg" },
         { "title": "Product Design 06", "img": "/works/other-projects/pd-6.jpeg" }
       ]
+    },
+    {
+      "id": "06",
+      "title": "Bougainvillea Tea Spot",
+      "tags": "Hospitality • Social Media • Footfall Campaign",
+      "img": "/works/bougainvillea-tea-spot/cover.jpeg",
+      "categories": ["Social Media", "Marketing", "Video"],
+      "items": [
+        { "title": "The Late Night Vibe", "img": "/works/bougainvillea-tea-spot/the-late-night-vibe.jpg" },
+        { "title": "The Social Flea Offer (Video)", "img": "/works/bougainvillea-tea-spot/offer-tied-to-the-social-flea.mp4" },
+        { "title": "Footfall On The Ground (Video)", "img": "/works/bougainvillea-tea-spot/footfall-on-the-ground.mp4" },
+        { "title": "Reach & Insights Performance", "img": "/works/bougainvillea-tea-spot/pages-reach-insights.png" }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Desserts by Guilty Pleasure",
+      "tags": "Brand Guidelines • Visual Identity • Feed Strategy",
+      "img": "/works/desserts-by-guilty-pleasure/cover.jpeg",
+      "categories": ["Branding", "Design", "Social Media"],
+      "items": [
+        { "title": "The Brand Guideline", "img": "/works/desserts-by-guilty-pleasure/the-brand-guideline.jpg" },
+        { "title": "Top Cakes Series Carousel", "img": "/works/desserts-by-guilty-pleasure/carousel-top-cakes-series.jpg" },
+        { "title": "Feed Curation — Before & After", "img": "/works/desserts-by-guilty-pleasure/the-feed-before-and-after.jpg" }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Rangilo Raas",
+      "tags": "Event Marketing • Viral Campaigns • Ticket Sales",
+      "img": "/works/rangilo-raas/cover.jpeg",
+      "categories": ["Marketing", "Video", "Creative Direction"],
+      "items": [
+        { "title": "Ticket Call-To-Action Creative", "img": "/works/rangilo-raas/creative-ticket-cta.jpg" },
+        { "title": "Viral Non-Follower Reel (Video)", "img": "/works/rangilo-raas/viral-non-follower-reel.mp4" },
+        { "title": "Local Audience Reach Analytics", "img": "/works/rangilo-raas/audience-was-local.png" },
+        { "title": "Pre-Event Traffic Climb", "img": "/works/rangilo-raas/views-climbing-event.png" }
+      ]
     }
   ],
   "process": [

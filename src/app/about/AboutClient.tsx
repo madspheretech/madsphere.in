@@ -1,30 +1,18 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { TextReveal, Tilt3D, WordsSlideFromRight, SectionBlurIn } from "@/components/Animations";
 import { aboutHero, aboutPrinciples, aboutValues } from "@/data/site";
 import FAQ from "@/components/FAQ";
 
 export default function AboutClient() {
-  const router = useRouter();
   const [hoveredPrinciple, setHoveredPrinciple] = useState<number | null>(null);
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const { scrollYProgress } = useScroll({ target: mounted ? containerRef : undefined, offset: ["start start", "end start"] });
-
-  const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 50, damping: 18, restDelta: 0.0005 });
 
   return (
-    <main className="min-h-screen bg-zinc-50 dark:bg-[#070708] pb-20 overflow-x-hidden" ref={containerRef}>
+    <main className="min-h-screen bg-zinc-50 dark:bg-[#070708] pb-20 overflow-x-hidden">
 
       <SectionBlurIn>
       <section className="px-6 md:px-16 max-w-[1200px] mx-auto pt-32 mb-20 text-center relative z-10">
@@ -44,27 +32,6 @@ export default function AboutClient() {
           <p className="mt-4">{aboutHero.desc2}</p>
           <p className="mt-4">{aboutHero.desc3}</p>
         </div>
-
-        {false && (
-          <div className="flex justify-center mt-10">
-            <motion.button 
-              onClick={() => router.push('/works')}
-              whileHover="hover"
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 350, damping: 15 }}
-              className="h-12 flex items-center bg-[#0047FF] hover:bg-blue-700 text-white rounded-full pl-6 pr-2 text-xs font-bold uppercase tracking-widest shadow-lg shadow-blue-500/20 cursor-pointer"
-            >
-              See Our Work
-              <motion.span
-                variants={{ hover: { x: 2, y: -2 } }}
-                transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                className="ml-3 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0"
-              >
-                <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-              </motion.span>
-            </motion.button>
-          </div>
-        )}
       </section>
       </SectionBlurIn>
 
