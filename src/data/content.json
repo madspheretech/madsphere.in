@@ -237,7 +237,7 @@
   "connectLinks": [
     {
       "label": "Visit our Website",
-      "href": "https://madsphere-web.vercel.app",
+      "href": "https://madsphere.in",
       "icon": "Globe",
       "external": true
     },

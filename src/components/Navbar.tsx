@@ -25,7 +25,7 @@ export default function Navbar() {
     setOpen(false);
   };
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/blog") || pathname.startsWith("/madology")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/blog") || pathname.startsWith("/madology") || pathname.startsWith("/connect")) return null;
 
   const visibleNav = nav;
 

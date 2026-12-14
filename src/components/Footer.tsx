@@ -10,7 +10,7 @@ export default function Footer() {
   const router = useRouter();
   const pathname = usePathname();
 
-  if (pathname === "/works" || pathname.startsWith("/admin") || pathname.startsWith("/blog") || pathname.startsWith("/madology")) return null;
+  if (pathname === "/works" || pathname.startsWith("/admin") || pathname.startsWith("/blog") || pathname.startsWith("/madology") || pathname.startsWith("/connect")) return null;
   const showSayHi = pathname !== "/contact" && pathname !== "/"; // Hide CTA section on contact and home pages to avoid redundant contact sections
 
   return (

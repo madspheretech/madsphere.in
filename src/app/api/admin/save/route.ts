@@ -17,8 +17,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Server missing GitHub token" }, { status: 500 });
     }
 
-    const owner = "himeshh704";
-    const repo = "madsphere_web";
+    const owner = "madspheretech";
+    const repo = "madsphere.in";
     const path = "src/data/content.json";
     
     // 1. Get the current file's SHA (required by GitHub API to update a file)

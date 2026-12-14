@@ -15,7 +15,7 @@ export default function AdminPortal() {
   const fetchFreshContent = useCallback(async () => {
     try {
       // Try to get the absolute freshest from Github to avoid build cache
-      const res = await fetch(`https://raw.githubusercontent.com/himeshh704/madsphere_web/main/src/data/content.json?t=${Date.now()}`);
+      const res = await fetch(`https://raw.githubusercontent.com/madspheretech/madsphere.in/main/src/data/content.json?t=${Date.now()}`);
       if (res.ok) {
         const fresh = await res.json();
         setContent({ ...defaultContent, ...fresh });
