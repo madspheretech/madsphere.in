@@ -417,126 +417,311 @@
   "works": [
     {
       "id": "01",
-      "title": "Theatre Treats",
-      "tags": "Branding • Product Design • Web Design",
-      "img": "/works/theatre-treats/cover.jpeg",
-      "categories": ["Branding", "Design", "Development"],
+      "title": "Rangilo Raas",
+      "tags": "Event Marketing • Viral Campaigns • Ticket Sales",
+      "img": "/works/rangilo-raas/cover.jpeg",
+      "categories": [
+        "Marketing",
+        "Video",
+        "Creative Direction"
+      ],
       "items": [
-        { "title": "Logo Design", "img": "/works/theatre-treats/logo.jpeg" },
-        { "title": "Product Design 01", "img": "/works/theatre-treats/product-design-1.jpeg" },
-        { "title": "Product Design 02", "img": "/works/theatre-treats/product-design-2.jpeg" },
-        { "title": "Product Design 03", "img": "/works/theatre-treats/product-design-3.jpeg" },
-        { "title": "Product Design 04", "img": "/works/theatre-treats/product-design-4.jpeg" },
-        { "title": "Product Design 05", "img": "/works/theatre-treats/product-design-5.jpeg" },
-        { "title": "Product Design 06", "img": "/works/theatre-treats/product-design-6.jpeg" },
-        { "title": "Product Design 07", "img": "/works/theatre-treats/product-design-7.jpeg" },
-        { "title": "Website Page 1", "img": "/works/theatre-treats/website-page-1.jpeg" },
-        { "title": "Website Page 2", "img": "/works/theatre-treats/website-page-2.jpeg" },
-        { "title": "Website Page 3", "img": "/works/theatre-treats/website-page-3.jpeg" },
-        { "title": "Website Page 4", "img": "/works/theatre-treats/website-page-4.jpeg" }
+        {
+          "title": "Ticket Call-To-Action Creative",
+          "img": "/works/rangilo-raas/creative-ticket-cta.jpg"
+        },
+        {
+          "title": "Viral Non-Follower Reel (Video)",
+          "img": "/works/rangilo-raas/viral-non-follower-reel.mp4"
+        },
+        {
+          "title": "Local Audience Reach Analytics",
+          "img": "/works/rangilo-raas/audience-was-local.png"
+        },
+        {
+          "title": "Pre-Event Traffic Climb",
+          "img": "/works/rangilo-raas/views-climbing-event.png"
+        }
       ]
     },
     {
       "id": "02",
-      "title": "Shipnexa",
-      "tags": "Identity • Branding • Guidelines",
-      "img": "/works/shipnexa/cover.jpeg",
-      "categories": ["Branding", "Design"],
+      "title": "Desserts by Guilty Pleasure",
+      "tags": "Brand Guidelines • Visual Identity • Feed Strategy",
+      "img": "/works/desserts-by-guilty-pleasure/cover.jpeg",
+      "categories": [
+        "Branding",
+        "Design",
+        "Social Media"
+      ],
       "items": [
-        { "title": "Logo Design", "img": "/works/shipnexa/logo.jpeg" },
-        { "title": "Visiting Card Front", "img": "/works/shipnexa/visiting-card-front.jpeg" },
-        { "title": "Visiting Card Back", "img": "/works/shipnexa/visiting-card-back.jpeg" },
-        { "title": "Brand Guidelines 01", "img": "/works/shipnexa/guidelines-1.jpeg" },
-        { "title": "Brand Guidelines 02", "img": "/works/shipnexa/guidelines-2.jpeg" },
-        { "title": "Brand Guidelines 03", "img": "/works/shipnexa/guidelines-3.jpeg" },
-        { "title": "Brand Guidelines 04", "img": "/works/shipnexa/guidelines-4.jpeg" },
-        { "title": "Brand Guidelines 05", "img": "/works/shipnexa/guidelines-5.jpeg" },
-        { "title": "Brand Guidelines 06", "img": "/works/shipnexa/guidelines-6.jpeg" },
-        { "title": "Brand Guidelines 07", "img": "/works/shipnexa/guidelines-7.jpeg" },
-        { "title": "Brand Guidelines 08", "img": "/works/shipnexa/guidelines-8.jpeg" },
-        { "title": "Brand Guidelines 09", "img": "/works/shipnexa/guidelines-9.jpeg" }
+        {
+          "title": "The Brand Guideline",
+          "img": "/works/desserts-by-guilty-pleasure/the-brand-guideline.jpg"
+        },
+        {
+          "title": "Top Cakes Series Carousel",
+          "img": "/works/desserts-by-guilty-pleasure/carousel-top-cakes-series.jpg"
+        },
+        {
+          "title": "Feed Curation — Before & After",
+          "img": "/works/desserts-by-guilty-pleasure/the-feed-before-and-after.jpg"
+        }
       ]
     },
     {
       "id": "03",
-      "title": "Cross Road",
-      "tags": "Branding • Logo Design • Menu Design",
-      "img": "/works/cross-road/cover.jpeg",
-      "categories": ["Branding", "Design"],
+      "title": "Bougainvillea Tea Spot",
+      "tags": "Hospitality • Social Media • Footfall Campaign",
+      "img": "/works/bougainvillea-tea-spot/cover.jpeg",
+      "categories": [
+        "Social Media",
+        "Marketing",
+        "Video"
+      ],
       "items": [
-        { "title": "Logo Design", "img": "/works/cross-road/logo.jpeg" },
-        { "title": "Menu Design 01", "img": "/works/cross-road/menu-design-1.jpeg" },
-        { "title": "Menu Design 02", "img": "/works/cross-road/menu-design-2.jpeg" }
+        {
+          "title": "The Late Night Vibe",
+          "img": "/works/bougainvillea-tea-spot/the-late-night-vibe.jpg"
+        },
+        {
+          "title": "The Social Flea Offer (Video)",
+          "img": "/works/bougainvillea-tea-spot/offer-tied-to-the-social-flea.mp4"
+        },
+        {
+          "title": "Footfall On The Ground (Video)",
+          "img": "/works/bougainvillea-tea-spot/footfall-on-the-ground.mp4"
+        },
+        {
+          "title": "Reach & Insights Performance",
+          "img": "/works/bougainvillea-tea-spot/pages-reach-insights.png"
+        }
       ]
     },
     {
       "id": "04",
-      "title": "Ferro Infracon",
-      "tags": "Social Media • Branding",
-      "img": "/works/ferro-infracon/cover.jpeg",
-      "categories": ["Branding", "Design"],
+      "title": "Theatre Treats",
+      "tags": "Branding • Product Design • Web Design",
+      "img": "/works/theatre-treats/cover.jpeg",
+      "categories": [
+        "Branding",
+        "Design",
+        "Development"
+      ],
       "items": [
-        { "title": "Social Post 01", "img": "/works/ferro-infracon/post-1.jpeg" },
-        { "title": "Social Post 02", "img": "/works/ferro-infracon/post-2.jpeg" }
+        {
+          "title": "Logo Design",
+          "img": "/works/theatre-treats/logo.jpeg"
+        },
+        {
+          "title": "Product Design 01",
+          "img": "/works/theatre-treats/product-design-1.jpeg"
+        },
+        {
+          "title": "Product Design 02",
+          "img": "/works/theatre-treats/product-design-2.jpeg"
+        },
+        {
+          "title": "Product Design 03",
+          "img": "/works/theatre-treats/product-design-3.jpeg"
+        },
+        {
+          "title": "Product Design 04",
+          "img": "/works/theatre-treats/product-design-4.jpeg"
+        },
+        {
+          "title": "Product Design 05",
+          "img": "/works/theatre-treats/product-design-5.jpeg"
+        },
+        {
+          "title": "Product Design 06",
+          "img": "/works/theatre-treats/product-design-6.jpeg"
+        },
+        {
+          "title": "Product Design 07",
+          "img": "/works/theatre-treats/product-design-7.jpeg"
+        },
+        {
+          "title": "Website Page 1",
+          "img": "/works/theatre-treats/website-page-1.jpeg"
+        },
+        {
+          "title": "Website Page 2",
+          "img": "/works/theatre-treats/website-page-2.jpeg"
+        },
+        {
+          "title": "Website Page 3",
+          "img": "/works/theatre-treats/website-page-3.jpeg"
+        },
+        {
+          "title": "Website Page 4",
+          "img": "/works/theatre-treats/website-page-4.jpeg"
+        }
       ]
     },
     {
       "id": "05",
-      "title": "Other Projects",
-      "tags": "Web Design • Social Media • Product Design",
-      "img": "/works/other-projects/cover.jpeg",
-      "categories": ["Branding", "Design", "Development"],
+      "title": "Shipnexa",
+      "tags": "Identity • Branding • Guidelines",
+      "img": "/works/shipnexa/cover.jpeg",
+      "categories": [
+        "Branding",
+        "Design"
+      ],
       "items": [
-        { "title": "Website Design 01", "img": "/works/other-projects/website-1.jpeg" },
-        { "title": "Website Design 02", "img": "/works/other-projects/website-2.jpeg" },
-        { "title": "Website Design 03", "img": "/works/other-projects/website-3.jpeg" },
-        { "title": "Social Post 01", "img": "/works/other-projects/sm-1.jpeg" },
-        { "title": "Social Post 02", "img": "/works/other-projects/sm-2.jpeg" },
-        { "title": "Social Post 03", "img": "/works/other-projects/sm-3.jpeg" },
-        { "title": "Product Design 01", "img": "/works/other-projects/pd-1.jpeg" },
-        { "title": "Product Design 02", "img": "/works/other-projects/pd-2.jpeg" },
-        { "title": "Product Design 03", "img": "/works/other-projects/pd-3.jpeg" },
-        { "title": "Product Design 04", "img": "/works/other-projects/pd-4.jpeg" },
-        { "title": "Product Design 05", "img": "/works/other-projects/pd-5.jpeg" },
-        { "title": "Product Design 06", "img": "/works/other-projects/pd-6.jpeg" }
+        {
+          "title": "Logo Design",
+          "img": "/works/shipnexa/logo.jpeg"
+        },
+        {
+          "title": "Visiting Card Front",
+          "img": "/works/shipnexa/visiting-card-front.jpeg"
+        },
+        {
+          "title": "Visiting Card Back",
+          "img": "/works/shipnexa/visiting-card-back.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 01",
+          "img": "/works/shipnexa/guidelines-1.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 02",
+          "img": "/works/shipnexa/guidelines-2.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 03",
+          "img": "/works/shipnexa/guidelines-3.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 04",
+          "img": "/works/shipnexa/guidelines-4.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 05",
+          "img": "/works/shipnexa/guidelines-5.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 06",
+          "img": "/works/shipnexa/guidelines-6.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 07",
+          "img": "/works/shipnexa/guidelines-7.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 08",
+          "img": "/works/shipnexa/guidelines-8.jpeg"
+        },
+        {
+          "title": "Brand Guidelines 09",
+          "img": "/works/shipnexa/guidelines-9.jpeg"
+        }
       ]
     },
     {
       "id": "06",
-      "title": "Bougainvillea Tea Spot",
-      "tags": "Hospitality • Social Media • Footfall Campaign",
-      "img": "/works/bougainvillea-tea-spot/cover.jpeg",
-      "categories": ["Social Media", "Marketing", "Video"],
+      "title": "Cross Road",
+      "tags": "Branding • Logo Design • Menu Design",
+      "img": "/works/cross-road/cover.jpeg",
+      "categories": [
+        "Branding",
+        "Design"
+      ],
       "items": [
-        { "title": "The Late Night Vibe", "img": "/works/bougainvillea-tea-spot/the-late-night-vibe.jpg" },
-        { "title": "The Social Flea Offer (Video)", "img": "/works/bougainvillea-tea-spot/offer-tied-to-the-social-flea.mp4" },
-        { "title": "Footfall On The Ground (Video)", "img": "/works/bougainvillea-tea-spot/footfall-on-the-ground.mp4" },
-        { "title": "Reach & Insights Performance", "img": "/works/bougainvillea-tea-spot/pages-reach-insights.png" }
+        {
+          "title": "Logo Design",
+          "img": "/works/cross-road/logo.jpeg"
+        },
+        {
+          "title": "Menu Design 01",
+          "img": "/works/cross-road/menu-design-1.jpeg"
+        },
+        {
+          "title": "Menu Design 02",
+          "img": "/works/cross-road/menu-design-2.jpeg"
+        }
       ]
     },
     {
       "id": "07",
-      "title": "Desserts by Guilty Pleasure",
-      "tags": "Brand Guidelines • Visual Identity • Feed Strategy",
-      "img": "/works/desserts-by-guilty-pleasure/cover.jpeg",
-      "categories": ["Branding", "Design", "Social Media"],
+      "title": "Ferro Infracon",
+      "tags": "Social Media • Branding",
+      "img": "/works/ferro-infracon/cover.jpeg",
+      "categories": [
+        "Branding",
+        "Design"
+      ],
       "items": [
-        { "title": "The Brand Guideline", "img": "/works/desserts-by-guilty-pleasure/the-brand-guideline.jpg" },
-        { "title": "Top Cakes Series Carousel", "img": "/works/desserts-by-guilty-pleasure/carousel-top-cakes-series.jpg" },
-        { "title": "Feed Curation — Before & After", "img": "/works/desserts-by-guilty-pleasure/the-feed-before-and-after.jpg" }
+        {
+          "title": "Social Post 01",
+          "img": "/works/ferro-infracon/post-1.jpeg"
+        },
+        {
+          "title": "Social Post 02",
+          "img": "/works/ferro-infracon/post-2.jpeg"
+        }
       ]
     },
     {
       "id": "08",
-      "title": "Rangilo Raas",
-      "tags": "Event Marketing • Viral Campaigns • Ticket Sales",
-      "img": "/works/rangilo-raas/cover.jpeg",
-      "categories": ["Marketing", "Video", "Creative Direction"],
+      "title": "Other Projects",
+      "tags": "Web Design • Social Media • Product Design",
+      "img": "/works/other-projects/cover.jpeg",
+      "categories": [
+        "Branding",
+        "Design",
+        "Development"
+      ],
       "items": [
-        { "title": "Ticket Call-To-Action Creative", "img": "/works/rangilo-raas/creative-ticket-cta.jpg" },
-        { "title": "Viral Non-Follower Reel (Video)", "img": "/works/rangilo-raas/viral-non-follower-reel.mp4" },
-        { "title": "Local Audience Reach Analytics", "img": "/works/rangilo-raas/audience-was-local.png" },
-        { "title": "Pre-Event Traffic Climb", "img": "/works/rangilo-raas/views-climbing-event.png" }
+        {
+          "title": "Website Design 01",
+          "img": "/works/other-projects/website-1.jpeg"
+        },
+        {
+          "title": "Website Design 02",
+          "img": "/works/other-projects/website-2.jpeg"
+        },
+        {
+          "title": "Website Design 03",
+          "img": "/works/other-projects/website-3.jpeg"
+        },
+        {
+          "title": "Social Post 01",
+          "img": "/works/other-projects/sm-1.jpeg"
+        },
+        {
+          "title": "Social Post 02",
+          "img": "/works/other-projects/sm-2.jpeg"
+        },
+        {
+          "title": "Social Post 03",
+          "img": "/works/other-projects/sm-3.jpeg"
+        },
+        {
+          "title": "Product Design 01",
+          "img": "/works/other-projects/pd-1.jpeg"
+        },
+        {
+          "title": "Product Design 02",
+          "img": "/works/other-projects/pd-2.jpeg"
+        },
+        {
+          "title": "Product Design 03",
+          "img": "/works/other-projects/pd-3.jpeg"
+        },
+        {
+          "title": "Product Design 04",
+          "img": "/works/other-projects/pd-4.jpeg"
+        },
+        {
+          "title": "Product Design 05",
+          "img": "/works/other-projects/pd-5.jpeg"
+        },
+        {
+          "title": "Product Design 06",
+          "img": "/works/other-projects/pd-6.jpeg"
+        }
       ]
     }
   ],
