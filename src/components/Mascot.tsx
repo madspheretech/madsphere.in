@@ -112,7 +112,7 @@ export default function Mascot() {
     [0, -26, -8, -32, 0]
   );
   const walkBobY = useTransform(scrollY, (y) => {
-    if (y < 12) return 6;
+    if (y < 12) return 0;
     return -Math.abs(Math.sin(y * 0.028)) * 10;
   });
   const smoothBobY = useSpring(walkBobY, { stiffness: 260, damping: 20 });
@@ -217,19 +217,10 @@ export default function Mascot() {
 
   return (
     <motion.div
-      initial={{ y: 180, opacity: 0 }}
+      initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 1.4, type: "spring", stiffness: 120, damping: 16 }}
-      style={
-        reducedMotion
-          ? undefined
-          : {
-              x: driftX,
-              y: smoothBobY,
-              rotate: velocityTilt,
-            }
-      }
-      className="fixed bottom-0 right-3 sm:right-5 md:right-10 z-40 pointer-events-auto cursor-pointer select-none"
+      transition={{ delay: 0.6, type: "spring", stiffness: 140, damping: 18 }}
+      className="fixed bottom-0 right-2 sm:right-5 md:right-10 z-[60] pointer-events-auto cursor-pointer select-none pb-[env(safe-area-inset-bottom)]"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => router.push("/contact")}
@@ -243,49 +234,61 @@ export default function Mascot() {
         }
       }}
     >
-      <AnimatePresence mode="wait">
-        {bubbleVisible && (
-          <motion.div
-            key={isHovered ? "hover" : scrollLine}
-            initial={{ opacity: 0, scale: 0.85, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 6 }}
-            transition={{ type: "spring", stiffness: 460, damping: 26 }}
-            className="absolute bottom-full right-1 sm:right-2 mb-1.5 sm:mb-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl border-2 border-[#101334] bg-[#FFFAED] text-[#101334] shadow-[3px_4px_0_rgba(16,19,52,0.18)] whitespace-nowrap pointer-events-none"
-          >
-            <div className="text-[11px] sm:text-xs font-extrabold tracking-tight leading-tight">
-              {isHovered ? "Let's get mad together!" : scrollLine}
-            </div>
-            {isHovered && (
-              <div className="text-[9px] sm:text-[10px] font-bold text-[#2430C4] mt-0.5 leading-none">
-                Click to start a project →
-              </div>
-            )}
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-1.5 right-4 sm:right-6 w-2.5 h-2.5 bg-[#FFFAED] border-r-2 border-b-2 border-[#101334] rotate-45"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Rio & Nia stage */}
       <motion.div
-        whileHover={reducedMotion ? undefined : { scale: 1.07, y: -6 }}
-        whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-        transition={{ type: "spring", stiffness: 400, damping: 22 }}
-        className="relative w-[118px] sm:w-[145px] md:w-[175px] lg:w-[210px]"
-        style={{ aspectRatio: "1 / 0.53" }}
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                x: driftX,
+                y: smoothBobY,
+                rotate: velocityTilt,
+              }
+        }
+        className="relative"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-[12%] top-[15%] bottom-0 rounded-full pointer-events-none"
-          style={{
-            background: "radial-gradient(closest-side, rgba(36,48,196,0.22), transparent 100%)",
-          }}
-        />
-        {renderCharacter("nia")}
-        {renderCharacter("rio")}
+        <AnimatePresence mode="wait">
+          {bubbleVisible && (
+            <motion.div
+              key={isHovered ? "hover" : scrollLine}
+              initial={{ opacity: 0, scale: 0.85, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 6 }}
+              transition={{ type: "spring", stiffness: 460, damping: 26 }}
+              className="absolute bottom-full right-1 sm:right-2 mb-1.5 sm:mb-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl border-2 border-[#101334] bg-[#FFFAED] text-[#101334] shadow-[3px_4px_0_rgba(16,19,52,0.18)] whitespace-nowrap pointer-events-none"
+            >
+              <div className="text-[11px] sm:text-xs font-extrabold tracking-tight leading-tight">
+                {isHovered ? "Let's get mad together!" : scrollLine}
+              </div>
+              {isHovered && (
+                <div className="text-[9px] sm:text-[10px] font-bold text-[#2430C4] mt-0.5 leading-none">
+                  Click to start a project →
+                </div>
+              )}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 right-4 sm:right-6 w-2.5 h-2.5 bg-[#FFFAED] border-r-2 border-b-2 border-[#101334] rotate-45"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Rio & Nia stage */}
+        <motion.div
+          whileHover={reducedMotion ? undefined : { scale: 1.07, y: -6 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+          transition={{ type: "spring", stiffness: 400, damping: 22 }}
+          className="relative w-[136px] h-[72px] sm:w-[160px] sm:h-[85px] md:w-[190px] md:h-[101px] lg:w-[220px] lg:h-[117px]"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[12%] top-[15%] bottom-0 rounded-full pointer-events-none"
+            style={{
+              background: "radial-gradient(closest-side, rgba(36,48,196,0.22), transparent 100%)",
+            }}
+          />
+          {renderCharacter("nia")}
+          {renderCharacter("rio")}
+        </motion.div>
       </motion.div>
     </motion.div>
   );
