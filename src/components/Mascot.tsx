@@ -229,7 +229,7 @@ export default function Mascot() {
               rotate: velocityTilt,
             }
       }
-      className="fixed bottom-0 right-5 md:right-10 z-40 pointer-events-auto hidden md:block cursor-pointer select-none"
+      className="fixed bottom-0 right-3 sm:right-5 md:right-10 z-40 pointer-events-auto cursor-pointer select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => router.push("/contact")}
@@ -251,19 +251,19 @@ export default function Mascot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 6 }}
             transition={{ type: "spring", stiffness: 460, damping: 26 }}
-            className="absolute bottom-full right-2 mb-2 px-3.5 py-2 rounded-2xl border-2 border-[#101334] bg-[#FFFAED] text-[#101334] shadow-[3px_4px_0_rgba(16,19,52,0.18)] whitespace-nowrap pointer-events-none"
+            className="absolute bottom-full right-1 sm:right-2 mb-1.5 sm:mb-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl border-2 border-[#101334] bg-[#FFFAED] text-[#101334] shadow-[3px_4px_0_rgba(16,19,52,0.18)] whitespace-nowrap pointer-events-none"
           >
-            <div className="text-xs font-extrabold tracking-tight leading-tight">
+            <div className="text-[11px] sm:text-xs font-extrabold tracking-tight leading-tight">
               {isHovered ? "Let's get mad together!" : scrollLine}
             </div>
             {isHovered && (
-              <div className="text-[10px] font-bold text-[#2430C4] mt-0.5 leading-none">
+              <div className="text-[9px] sm:text-[10px] font-bold text-[#2430C4] mt-0.5 leading-none">
                 Click to start a project →
               </div>
             )}
             <span
               aria-hidden="true"
-              className="absolute -bottom-1.5 right-6 w-2.5 h-2.5 bg-[#FFFAED] border-r-2 border-b-2 border-[#101334] rotate-45"
+              className="absolute -bottom-1.5 right-4 sm:right-6 w-2.5 h-2.5 bg-[#FFFAED] border-r-2 border-b-2 border-[#101334] rotate-45"
             />
           </motion.div>
         )}
@@ -274,7 +274,7 @@ export default function Mascot() {
         whileHover={reducedMotion ? undefined : { scale: 1.07, y: -6 }}
         whileTap={reducedMotion ? undefined : { scale: 0.96 }}
         transition={{ type: "spring", stiffness: 400, damping: 22 }}
-        className="relative w-[170px] lg:w-[210px]"
+        className="relative w-[118px] sm:w-[145px] md:w-[175px] lg:w-[210px]"
         style={{ aspectRatio: "1 / 0.53" }}
       >
         <div
